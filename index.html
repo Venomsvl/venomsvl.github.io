@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Lana Hatem Elgayed">
+<meta name="keywords" content="Lana Hatem Elgayed, Lana Hatem, UI/UX portfolio, frontend developer, game developer, Media Informatics, GIU, German International University, Cairo, Angular, React, Flutter, Unity">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://venomsvl.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lana Hatem Elgayed | Creative Studio Portfolio">
+<meta property="og:description" content="UI/UX, frontend and game projects with live demos, in an interactive 3D studio.">
+<meta property="og:url" content="https://venomsvl.github.io/">
+<meta property="og:image" content="https://venomsvl.github.io/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lana Hatem Elgayed","alternateName":"Lana Hatem","jobTitle":"UI/UX Designer and Frontend Developer","description":"Media Informatics student designing and building apps, websites and games.","alumniOf":{"@type":"CollegeOrUniversity","name":"German International University"},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"url":"https://venomsvl.github.io/","sameAs":["https://www.linkedin.com/in/lanahatem","https://github.com/Venomsvl","https://www.behance.net/gallery/240728603/Arabic-Tutor-App"],"knowsAbout":["UI/UX design","User research","Frontend development","Angular","React","Flutter","Unity","Game design"]}</script>
+<title>Lana Hatem Elgayed | UI/UX, Frontend &amp; Game Developer Portfolio</title>
+<meta name="description" content="Portfolio of Lana Hatem Elgayed, a Media Informatics student in Cairo designing and building apps, websites and games: UI/UX case studies, Angular and React frontends, Flutter apps, Unity games and live demos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: a full-screen 3D studio you explore; scrapbook drawers slide over it. One cozy night look by design. */
+:root {
+  --night: #1b1631;
+  --night-2: #2a2148;
+  --paper: #fff7ec;
+  --paper-2: #f6ead8;
+  --ink: #2a2140;
+  --muted: #7a6f8c;
+  --yarn: #ff7aa8;
+  --sage: #8fcfa8;
+  --mustard: #ffd166;
+  --peach: #ffb38a;
+  --line: #e8dcc8;
+  --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --hand: 'Caveat', 'Segoe Print', cursive;
+  --body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Space Mono', ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--body); overflow: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px dashed var(--yarn); outline-offset: 3px; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#yarn { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+
+/* HUD */
+.hud { position: fixed; top: 0; left: 0; right: 0; z-index: 6; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.brand h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 38px); line-height: 1; letter-spacing: -.02em; }
+.brand h1 span { color: var(--yarn); }
+.brand p { margin: 4px 0 0; font-family: var(--hand); font-size: clamp(18px, 2vw, 22px); color: var(--mustard); }
+.hud-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.hbtn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; border: 1.5px solid rgba(255,247,236,.22); background: rgba(27,22,49,.62); backdrop-filter: blur(8px); cursor: pointer; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; text-decoration: none; transition: transform .2s, border-color .2s; }
+.hbtn:hover { transform: translateY(-2px) rotate(-1deg); border-color: var(--yarn); }
+.hbtn[aria-pressed="true"] { background: var(--yarn); color: var(--night); border-color: var(--yarn); }
+.eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
+.eq i { width: 3px; background: currentColor; border-radius: 2px; height: 4px; }
+.hbtn[aria-pressed="true"] .eq i { animation: eq .8s ease-in-out infinite; }
+.eq i:nth-child(2) { animation-delay: .2s !important; } .eq i:nth-child(3) { animation-delay: .4s !important; }
+@keyframes eq { 0%,100% { height: 3px } 50% { height: 12px } }
+
+/* pins over objects */
+#pins { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+.pin { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); pointer-events: auto; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.pin .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--yarn); box-shadow: 0 0 0 4px rgba(255,122,168,.25); position: relative; flex: none; }
+.pin .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--yarn); animation: ping 2.2s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(2.1); opacity: 0 } }
+.pin .tag { white-space: nowrap; background: var(--paper); color: var(--ink); padding: 5px 11px 5px 10px; border-radius: 6px; font-family: var(--hand); font-size: 20px; font-weight: 700; line-height: 1.1; box-shadow: 0 6px 18px rgba(0,0,0,.25); opacity: 0; transform: translateX(-6px) rotate(-2deg); transition: opacity .2s, transform .2s; pointer-events: none; }
+.pin .tag small { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); letter-spacing: .03em; }
+.pin.on .tag, .pin:focus-visible .tag { opacity: 1; transform: translateX(0) rotate(-2deg); }
+.pin[hidden] { display: none; }
+
+/* dock */
+.dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 6; max-width: calc(100% - 24px); display: flex; gap: 6px; padding: 6px; border-radius: 16px; background: rgba(27,22,49,.72); border: 1.5px solid rgba(255,247,236,.16); backdrop-filter: blur(10px); overflow-x: auto; scrollbar-width: none; }
+.dock::-webkit-scrollbar { display: none; }
+.dock button { flex: none; border: 0; background: transparent; cursor: pointer; padding: 8px 11px; border-radius: 11px; font-family: var(--mono); font-size: 11.5px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: rgba(255,247,236,.85); }
+.dock button svg { width: 22px; height: 22px; }
+.dock button:hover, .dock button.on { background: rgba(255,247,236,.1); color: var(--paper); }
+.hint { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 5; font-family: var(--hand); font-size: 22px; color: var(--mustard); text-align: center; pointer-events: none; transition: opacity .6s; text-shadow: 0 2px 10px rgba(0,0,0,.5); width: max-content; max-width: calc(100% - 32px); }
+
+/* intro */
+#intro { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #3a2c63 0%, var(--night) 70%); padding: 24px max(20px, env(safe-area-inset-right, 0px)) 24px max(20px, env(safe-area-inset-left, 0px)); transition: opacity .8s, visibility .8s; }
+#intro.gone { opacity: 0; visibility: hidden; }
+.intro-card { text-align: center; max-width: 560px; }
+.ball { width: 120px; height: 120px; margin: 0 auto 24px; position: relative; }
+.ball svg { width: 100%; height: 100%; animation: roll 3.2s ease-in-out infinite; }
+@keyframes roll { 0%,100% { transform: rotate(-12deg) translateY(0) } 50% { transform: rotate(14deg) translateY(-8px) } }
+.intro-card h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(40px, 8vw, 76px); line-height: .95; letter-spacing: -.03em; }
+.intro-card h2 span { color: var(--yarn); }
+.intro-card .who { font-family: var(--hand); font-size: clamp(22px, 3.4vw, 28px); color: var(--mustard); margin: 10px 0 0; }
+.intro-card .lede { color: rgba(255,247,236,.82); max-width: 46ch; margin: 18px auto 0; line-height: 1.55; }
+.intro-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+.big { padding: 13px 22px; border-radius: 14px; border: 2px solid var(--paper); background: var(--paper); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 17px; cursor: pointer; box-shadow: 4px 4px 0 var(--yarn); transition: transform .15s, box-shadow .15s; }
+.big:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--yarn); }
+.big.ghost { background: transparent; color: var(--paper); box-shadow: 4px 4px 0 rgba(255,247,236,.25); }
+.loading { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 18px; min-height: 1em; }
+.skip { display: inline-block; margin-top: 14px; font-family: var(--hand); font-size: 21px; color: var(--sage); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+
+/* scrapbook drawer */
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 10; width: min(460px, 100%); background: var(--paper); color: var(--ink); transform: translateX(105%); transition: transform .55s cubic-bezier(.2,.9,.25,1.05); overflow-y: auto; overscroll-behavior: contain;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px); background-size: 100% 30px; box-shadow: -18px 0 40px rgba(0,0,0,.35);
+  padding: calc(26px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) 26px; }
+.drawer.open { transform: translateX(0); }
+.drawer::before { content: ""; position: absolute; top: 0; bottom: 0; left: 14px; width: 2px; background: rgba(255,122,168,.45); }
+.tape { position: absolute; width: 110px; height: 28px; background: rgba(255,209,102,.7); top: 12px; right: 40px; transform: rotate(4deg); mix-blend-mode: multiply; }
+.dhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; position: relative; }
+.dhead .kicker { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.dhead h2 { margin: 2px 0 0; font-family: var(--hand); font-weight: 700; font-size: 46px; line-height: 1; color: var(--ink); }
+.close { flex: none; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 10px; padding: 6px 11px; cursor: pointer; font-family: var(--mono); font-size: 12px; box-shadow: 3px 3px 0 var(--ink); }
+.close:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+.note { font-family: var(--hand); font-size: 23px; line-height: 1.25; color: #5b4f70; margin: 14px 0 22px; }
+.cards { display: grid; gap: 22px; }
+.polaroid { text-align: left; border: 0; cursor: pointer; background: #fff; padding: 10px 10px 14px; box-shadow: 0 8px 22px rgba(42,33,64,.18); transform: rotate(var(--r, -1.2deg)); transition: transform .25s, box-shadow .25s; color: var(--ink); width: 100%; }
+.polaroid:nth-child(even) { --r: 1.4deg; }
+.polaroid:hover, .polaroid:focus-visible { transform: rotate(0) scale(1.02); box-shadow: 0 14px 30px rgba(42,33,64,.26); }
+.polaroid .ph { aspect-ratio: 16/10; overflow: hidden; background: var(--paper-2); max-width: 100%; }
+.polaroid .ph img { width: 100%; height: 100%; object-fit: cover; }
+.polaroid h3 { margin: 10px 2px 0; font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.15; }
+.polaroid p { margin: 4px 2px 0; font-size: 14.5px; line-height: 1.45; color: #4d4361; }
+.polaroid .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 2px 0; }
+.chip { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--paper-2); color: #5b4f70; }
+.chip.live { background: var(--sage); color: #173826; font-weight: 700; }
+
+/* about */
+.about p { font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
+.about h3 { font-family: var(--hand); font-size: 30px; margin: 22px 0 8px; color: var(--ink); }
+.loves { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 6px 0 6px; }
+.love { background: #fff; border-radius: 10px; padding: 12px; box-shadow: 0 4px 12px rgba(42,33,64,.1); transform: rotate(var(--r,0)); }
+.love:nth-child(1) { --r: -1.5deg } .love:nth-child(2) { --r: 1deg } .love:nth-child(3) { --r: 1.2deg } .love:nth-child(4) { --r: -1deg }
+.love b { display: block; font-family: var(--display); font-size: 16px; }
+.love span { font-size: 13.5px; color: #5b4f70; line-height: 1.4; display: block; margin-top: 3px; }
+.yarnchips { display: flex; flex-wrap: wrap; gap: 7px; }
+.yarnchips span { font-size: 13.5px; padding: 5px 11px; border-radius: 999px; border: 2px dashed var(--c, var(--yarn)); background: #fff; }
+.sticky { background: var(--mustard); color: var(--ink); padding: 14px 16px; font-family: var(--hand); font-size: 23px; line-height: 1.2; transform: rotate(-1.5deg); box-shadow: 0 8px 16px rgba(42,33,64,.15); margin: 22px 0 0; }
+
+/* contact */
+.letter { background: #fff; padding: 22px; box-shadow: 0 8px 22px rgba(42,33,64,.16); transform: rotate(-.6deg); }
+.letter p { margin: 0 0 12px; font-size: 16px; line-height: 1.55; }
+.mail { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0 16px; }
+.mail code { font-family: var(--mono); font-size: 15px; user-select: all; word-break: break-all; background: var(--paper-2); padding: 6px 10px; border-radius: 6px; }
+.pbtn { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 10px; padding: 8px 13px; cursor: pointer; font-family: var(--mono); font-size: 12.5px; text-decoration: none; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.pbtn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+.pbtn.pink { background: var(--yarn); }
+.pbtn.green { background: var(--sage); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* all-work overlay */
+#allwork { position: fixed; inset: 0; z-index: 11; background: var(--paper); color: var(--ink); overflow-y: auto; display: none;
+  background-image: radial-gradient(rgba(42,33,64,.09) 1.2px, transparent 1.3px); background-size: 22px 22px; }
+#allwork.open { display: block; }
+.aw { max-width: 1080px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) 60px max(20px, env(safe-area-inset-left, 0px)); }
+.aw-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.aw-head h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(34px, 5vw, 54px); letter-spacing: -.02em; line-height: 1; }
+.aw-head h2 span { font-family: var(--hand); font-weight: 700; color: var(--yarn); font-size: .8em; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+.filters button { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 5px 13px; cursor: pointer; font-family: var(--mono); font-size: 12px; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.aw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 30px 26px; }
+
+/* case study */
+dialog#cs { border: 0; padding: 0; width: min(980px, 100%); max-width: 100%; height: 100%; max-height: 100%; margin: 0 0 0 auto; background: var(--paper); color: var(--ink); }
+dialog#cs::backdrop { background: rgba(15, 11, 30, .6); }
+@media (min-width: 760px) { dialog#cs { height: calc(100% - 32px); margin: 16px 16px 16px auto; border-radius: 16px; } }
+.cs { padding: calc(24px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 0px)); }
+@media (min-width: 760px) { .cs { padding: 32px 44px 56px; } }
+.cs-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+.cs-top .kicker { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.cs h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(34px, 5.4vw, 56px); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+.cs .sum { font-size: 18px; line-height: 1.55; max-width: 62ch; margin: 14px 0 0; }
+.cs dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 22px; margin: 24px 0; padding: 16px 18px; background: #fff; box-shadow: 0 6px 18px rgba(42,33,64,.1); transform: rotate(-.4deg); }
+.cs dt { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cs dd { margin: 3px 0 0; font-size: 15px; font-weight: 500; }
+.cs h3 { font-family: var(--hand); font-weight: 700; font-size: 32px; margin: 28px 0 8px; }
+.cs ul { margin: 0; padding-left: 20px; max-width: 68ch; }
+.cs li { margin-bottom: 8px; line-height: 1.5; }
+.cs li::marker { color: var(--yarn); }
+.gallery { display: grid; gap: 16px; margin: 8px 0 10px; }
+.gallery img { width: 100%; border-radius: 8px; box-shadow: 0 6px 16px rgba(42,33,64,.14); background: #fff; }
+.gallery figcaption { font-family: var(--hand); font-size: 19px; color: #5b4f70; margin-top: 6px; line-height: 1.15; }
+.gallery.phones { grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 18px; }
+.gallery.phones img { border-radius: 16px; }
+.gallery.devices img { box-shadow: none; background: none; border-radius: 0; filter: drop-shadow(0 10px 16px rgba(42,33,64,.22)); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.tools span { font-size: 13.5px; padding: 4px 11px; border-radius: 999px; border: 2px dashed var(--yarn); background: #fff; }
+.cs .row { margin-top: 26px; }
+.livebox { margin: 18px 0 4px; padding: 14px 16px; background: var(--sage); color: #173826; border-radius: 12px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; box-shadow: 4px 4px 0 var(--ink); }
+.livebox p { margin: 0; font-size: 15px; max-width: 52ch; }
+.livebox b { font-family: var(--hand); font-size: 26px; display: block; line-height: 1; }
+.livebox.video { background: var(--mustard); color: var(--ink); }
+.chip.vid { background: var(--mustard); color: var(--ink); font-weight: 700; }
+
+/* demo player */
+dialog#demo { border: 0; margin: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; background: rgba(15,11,30,.95); color: var(--paper); flex-direction: column; padding: calc(12px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+dialog#demo[open] { display: flex; }
+dialog#demo::backdrop, dialog#game::backdrop { background: rgba(15,11,30,.6); }
+.demo-frame video { max-width: 100%; max-height: 100%; border-radius: 12px; background: #000; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.demo-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; color: var(--paper); flex-wrap: wrap; }
+.demo-bar b { font-family: var(--hand); font-size: 26px; font-weight: 700; }
+.demo-bar small { display: block; font-family: var(--mono); font-size: 11.5px; color: rgba(255,247,236,.7); }
+.demo-frame { flex: 1; min-height: 0; display: grid; place-items: center; }
+.demo-frame iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; background: #fff; }
+.demo-frame.phone iframe { width: min(400px, 100%); height: min(820px, 100%); border-radius: 34px; border: 10px solid #111; background: #000; }
+
+/* yarn run mini-game */
+dialog#game { border: 0; margin: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; background: rgba(15,11,30,.9); color: var(--paper); place-items: center; padding: 16px; }
+dialog#game[open] { display: grid; }
+.game-box { width: min(720px, 100%); background: var(--night-2); border-radius: 18px; padding: 16px; border: 2px solid rgba(255,247,236,.2); }
+.game-box canvas { width: 100%; height: auto; display: block; border-radius: 10px; image-rendering: pixelated; background: #2b2140; touch-action: manipulation; }
+.game-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+.game-head b { font-family: var(--display); font-weight: 800; font-size: 22px; }
+.game-head small { font-family: var(--mono); font-size: 11.5px; color: rgba(255,247,236,.7); display: block; }
+
+@media (max-width: 700px) {
+  .hud { flex-direction: column; }
+  .hud-btns { justify-content: flex-start; }
+  .pin .tag { display: none; }
+  .loves { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">
+<h1>Lana Hatem Elgayed: UI/UX, frontend and game developer portfolio</h1>
+<p>Lana Hatem Elgayed is a fourth-year Media Informatics student at the German International University (GIU) in Cairo, Egypt. Her portfolio includes the Arabic Tutor App UX case study, Tally (an Angular web app built solo), Waffarha gamification and AR redesign in Flutter, Mini-Jira (React frontend on AWS), Travixy (Flutter travel app), an HR management system (Next.js and NestJS), FORMA (WebGL 3D gallery), PacMazeQuest (WebGL game), The Crewmate Challenge (solo Unity horror game) and an interactive Unity animated scene. She also loves crochet and crafts.</p>
+</div>
+
+<canvas id="scene" aria-label="An interactive 3D model of Lana's creative studio"></canvas>
+<canvas id="yarn" aria-hidden="true"></canvas>
+<div id="pins"></div>
+
+<header class="hud">
+  <div class="brand"><h1>Lana <span>Hatem</span></h1><p>designs apps, builds games, crochets.</p></div>
+  <div class="hud-btns">
+    <button class="hbtn" type="button" id="musicBtn" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicLbl">Music off</span></button>
+    <button class="hbtn" type="button" id="lightBtn" aria-pressed="false">Lights</button>
+    <button class="hbtn" type="button" data-open="work">All my work</button>
+    <button class="hbtn" type="button" data-open="contact">Say hi</button>
+  </div>
+</header>
+
+<div class="hint" id="hint">Click the glowing dots, or anything in the room</div>
+
+<nav class="dock" aria-label="Studio objects">
+  <button type="button" data-open="ux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Sketchbook</button>
+  <button type="button" data-open="frontend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M9 9l-2 2 2 2M15 9l2 2-2 2"/></svg>Laptop</button>
+  <button type="button" data-open="mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Phone</button>
+  <button type="button" data-open="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2"/><rect x="8.5" y="5" width="7" height="6"/><path d="M9 15h2M10 14v2"/><circle cx="15" cy="15.5" r=".8" fill="currentColor"/></svg>Console</button>
+  <button type="button" data-open="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M5 9c4 1 10 1 14 0M4.5 13c5 1.5 10 1.5 15 0M8 5c2 4 2 10 0 14M14 4.5c3 4 3 11 0 15"/></svg>Yarn basket</button>
+  <button type="button" data-open="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 5v14l12-7z"/></svg>Play a game</button>
+</nav>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle"><div class="tape"></div><div id="drawerBody"></div></aside>
+
+<section id="allwork" aria-label="All projects"><div class="aw">
+  <div class="aw-head"><h2>All my work <span>the quick version</span></h2><button class="close" type="button" data-close="work">Back to the studio</button></div>
+  <div class="filters" id="filters">
+    <button type="button" data-f="all" aria-pressed="true">Everything</button>
+    <button type="button" data-f="ux" aria-pressed="false">UX &amp; research</button>
+    <button type="button" data-f="frontend" aria-pressed="false">Frontend</button>
+    <button type="button" data-f="mobile" aria-pressed="false">Mobile</button>
+    <button type="button" data-f="games" aria-pressed="false">Games &amp; 3D</button>
+    <button type="button" data-f="live" aria-pressed="false">Has a live demo</button>
+  </div>
+  <div class="aw-grid" id="awGrid"></div>
+</div></section>
+
+<dialog id="cs" aria-labelledby="cs-title"><div class="cs" id="csBody"></div></dialog>
+
+<dialog id="demo" aria-labelledby="demoTitle">
+  <div class="demo-bar"><div><b id="demoTitle">Demo</b><small id="demoNote"></small></div><button class="close" type="button" id="demoClose" style="background:var(--paper)">Close</button></div>
+  <div class="demo-frame" id="demoFrame"></div>
+</dialog>
+
+<dialog id="game" aria-labelledby="gameTitle">
+  <div class="game-box">
+    <div class="game-head"><div><b id="gameTitle">Yarn Run</b><small>Space, ↑ or tap to jump over the knitting needles. Collect hearts.</small></div><button class="close" type="button" id="gameClose" style="background:var(--paper)">Close</button></div>
+    <canvas id="gameCanvas" width="320" height="160" aria-label="Yarn Run mini-game"></canvas>
+  </div>
+</dialog>
+
+<div id="intro">
+  <div class="intro-card">
+    <div class="ball" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><clipPath id="bc"><circle cx="60" cy="60" r="46"/></clipPath></defs><circle cx="60" cy="60" r="46" fill="#ff7aa8"/><g clip-path="url(#bc)" stroke="#d94f86" stroke-width="4" fill="none" stroke-linecap="round"><path d="M10 40c30 12 70 12 100 0"/><path d="M8 62c34 14 70 14 104 0"/><path d="M14 84c28 10 64 10 92 0"/><path d="M40 8c-14 30-14 74 0 104"/><path d="M72 10c16 30 16 70 0 100"/></g><path d="M100 82c10 6 14 16 10 28" stroke="#ff7aa8" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+    <h2>Lana's <span>Studio</span></h2>
+    <p class="who">UI/UX · frontend · game design · crochet</p>
+    <p class="lede">Welcome in. This is where I design apps, build games and make things with my hands. Look around the room: every object holds a different part of my work.</p>
+    <div class="intro-btns">
+      <button class="big" type="button" id="enterSound">Come in, with music</button>
+      <button class="big ghost" type="button" id="enterQuiet">Come in quietly</button>
+    </div>
+    <div class="loading" id="loading">Winding the yarn…</div>
+    <button class="skip" type="button" id="skipToWork">Short on time? See all my work</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ================= DATA ================= */
+const PROJECTS = [
+  { id: 'arabic-tutor', cats: ['ux'], kind: 'UX research & design', title: 'Arabic Tutor App',
+    line: 'A learning app shaped by interviews, think-aloud sessions and a lab usability study.',
+    meta: ['HCI', 'Winter 2025', 'Team'], img: 'img/arabic-cover.jpg',
+    facts: [['Course', 'Human-Computer Interaction'], ['When', 'Winter 2025'], ['Role', 'UX research and design'], ['Tools', 'Figma, FigJam, Google Forms']],
+    summary: 'A user-centred app that helps people learn Arabic through gamified quizzes and pronunciation practice. The project followed the full UX process, from data gathering to a tested high-fidelity prototype.',
+    phones: true, devices: true,
+    gallery: [['img/arabic-hifi-1.webp', 'Splash'], ['img/arabic-hifi-2.webp', 'Welcome: start your Arabic journey'], ['img/arabic-hifi-3.webp', 'Login'], ['img/arabic-hifi-4.webp', 'Home: progress, letters, words, pronunciation and daily quiz'], ['img/arabic-hifi-5.webp', 'Challenges: a unit map that unlocks as you learn'], ['img/arabic-hifi-7.webp', 'Learn Letters: the alphabet, one letter at a time'], ['img/arabic-hifi-8.webp', 'Quizzes with past scores'], ['img/arabic-hifi-6.webp', 'Profile with level, badges and learning stats']],
+    process: [['img/arabic-3.jpg', 'First paper sketches: splash, onboarding and login'], ['img/arabic-4.jpg', 'Low-fidelity wireframes for all 10 screens and the flow between them'], ['img/arabic-5.jpg', 'Design system: the emerald colour palette']],
+    did: ['Ran a questionnaire, 4+ user interviews and 4+ recorded think-aloud observation sessions, all with signed consent forms', 'Turned the findings into personas, user scenarios, use cases and problem statements', 'Created storyboards, a full user flow, low-fidelity wireframes and a design system (type, colour, components)', 'Designed a clickable high-fidelity prototype in Figma', 'Tested it in a lab study using UEQ-S and IPQ questionnaires plus semi-structured interviews, then analysed the results', 'Published the full case study on Behance'],
+    tools: ['Figma', 'FigJam', 'Personas', 'User flows', 'Usability testing', 'UEQ-S'],
+    links: [['Read the case study on Behance', 'https://www.behance.net/gallery/240728603/Arabic-Tutor-App']] },
+
+  { id: 'tally', cats: ['frontend', 'ux'], kind: 'Web app · design & frontend', title: 'Tally',
+    line: 'School fees and a uniform store in one app, designed and built solo in Angular.',
+    meta: ['Web Programming', 'Winter 2026', 'Solo'], img: 'img/tally-1.jpg', pos: 'left top',
+    demo: { src: 'demos/tally/index.html', note: 'The real Angular app, running in your browser. All data is fake and stays on your device. Try logging in as amira.haddad with the password Tally2026!' },
+    facts: [['Course', 'Web Programming'], ['When', 'Winter 2026 (in progress)'], ['Role', 'Sole designer and developer'], ['Stack', 'Angular, TypeScript, SCSS']],
+    summary: 'Tally brings a school’s term-fee invoices and its uniform, book and supplies store into one place. Parents pay fees and shop, students build wishlists, store admins manage stock, and accounting staff run payroll and budgets, each with their own dashboard.',
+    gallery: [['img/tally-1.jpg', 'Home page with an illustrated hero and a fee card'], ['img/tally-2.jpg', 'Feature cards and the “Made for the school run” section'], ['img/tally-3.jpg', 'Services: instalment plans, digital receipts, size swaps and more']],
+    did: ['Designed the visual identity: warm red, navy and gold palette, custom illustrations and a serif and sans type pairing', 'Built 20+ pages as standalone Angular components with lazy-loaded routes and role-based route guards for 4 user roles', 'Built a multi-step sign-up wizard with reactive forms and validation, a shop with filters, cart and checkout, and SVG budget charts', 'Chose cookies, sessionStorage or localStorage for each kind of data based on privacy and convenience', 'Added “Ask Tally”, a help assistant with built-in answers and an optional AI mode', 'Wrote 129 passing unit and component tests with Jasmine and Karma; a Laravel and MySQL backend is next'],
+    tools: ['Angular', 'TypeScript', 'Signals', 'Reactive forms', 'SCSS', 'Jasmine/Karma'], links: [] },
+
+  { id: 'crewmate', cats: ['games'], kind: 'Game · solo', title: 'The Crewmate Challenge',
+    line: 'A first-person horror game in a Victorian house, built alone in Unity.',
+    meta: ['Media Informatics Project', 'Spring 2026', 'Solo'], img: 'img/crewmate-1.jpg',
+    video: { src: 'videos/crewmate.mp4', note: 'Gameplay: exploring the house, reading the riddles, collecting relics and getting caught by the ghost.' },
+    facts: [['Course', 'Media Informatics Project'], ['When', 'Spring 2026'], ['Role', 'Solo: level design, scripting, UI'], ['Engine', 'Unity, C#']],
+    summary: 'The brief asked for a simple spaceship game. With the instructor’s approval I turned it into a horror game: you search a dark two-storey house for four relics, guided only by riddles, while a ghost roams the halls.',
+    gallery: [['img/crewmate-1.jpg', 'Each relic comes with a riddle that points to the next hiding place'], ['img/crewmate-2.jpg', 'The study, lit low to keep the player close to the walls'], ['img/crewmate-3.jpg', 'The upper hall and staircase, with the relic counter at top right']],
+    did: ['Assembled a connected Victorian house (study, fireplace room, staircase, chandelier hall) and adapted room layouts, walls, floors and furniture', 'Set the mood with low-key lighting, point lights, reflection probes and particle effects', 'Wrote four riddles that lead players from relic to relic without on-screen arrows', 'Scripted relic collection, the counter, clue text, audio feedback, ghost behaviour, game over, and win and restart screens in C#'],
+    tools: ['Unity', 'C#', 'TextMeshPro', 'Lighting', 'Level design'], links: [] },
+
+  { id: 'waffarha', cats: ['ux', 'mobile'], kind: 'UX research · mobile', title: 'Waffarha, Reimagined',
+    line: 'Points, badges and AR voucher guidance for a deals app, chosen through A/B tests and built in Flutter.',
+    meta: ['Mobile Development', 'Spring 2026', 'Team'], img: 'img/waffarha-cover.jpg',
+    demo: { src: 'demos/waffarha/index.html', phone: true, note: 'The Flutter prototype compiled for the web. Log in with student / 123456, or tap through as a guest.' },
+    video: { src: 'videos/waffarha.mp4', note: 'Our 2-minute walkthrough: login, offers, AR voucher preview, redemption, points and badges.' },
+    facts: [['Course', 'Mobile Development'], ['When', 'Spring 2026'], ['Method', 'A/B testing'], ['Build', 'Flutter']],
+    summary: 'Waffarha is a discount and voucher app. We tested whether gamification and augmented reality could make finding, buying and redeeming deals more engaging and less confusing, then built the winning version (B) as a working Flutter prototype.',
+    phones: true,
+    gallery: [['img/waffarha-1.jpg', 'Home with points and a weekly challenge'], ['img/waffarha-2.jpg', 'AR voucher preview before buying'], ['img/waffarha-3.jpg', 'AR redemption guide at the cashier'], ['img/waffarha-4.jpg', 'Redemption success with unlocked badges'], ['img/waffarha-5.jpg', 'Rewards: points and badges']],
+    did: ['Proposed 3 gamification and 3 AR improvements, each with a hypothesis, success metric and expected impact', 'Designed version A (original) and version B (improved) wireframes in Figma and tested them with users', 'Ran a second round of testing on full interactive mockups before building', 'Built the Flutter prototype: login and sign-up, home, Food, Cinema and Airline offers, offer details, cart, rewards, notifications and profile', 'Added points, a weekly challenge and badges such as Food Saver and Smart Shopper', 'Built AR Nearby Deals, AR Voucher Preview and an AR Redemption Guide as prototype screens, plus 3 push notifications'],
+    tools: ['Figma', 'A/B testing', 'Hypotheses & metrics', 'Flutter', 'Gamification', 'AR concepts'], links: [] },
+
+  { id: 'ppg', cats: ['games'], kind: '3D animation · Unity', title: 'A Surprising Visitor',
+    line: 'An interactive 3D cartoon scene. I built all of the Unity side.',
+    meta: ['3D Design', 'Spring 2026', 'Team of 3'], img: 'img/ppg-1.jpg',
+    video: { src: 'videos/ppg.mp4', note: 'The animated scene running in Unity, with dialogue, sound, camera cuts and story events.' },
+    facts: [['Course', '3D Design'], ['When', 'Spring 2026'], ['Role', 'Unity lead; modelled beds and nightstand'], ['Tools', 'Unity, C#, Blender, Mixamo']],
+    summary: 'A fan-inspired animated scene set in the Powerpuff Girls’ bedroom: the Professor arrives for a pep talk until the villain interrupts. My teammates modelled and rigged the girls; I brought everything to life in Unity.',
+    gallery: [['img/ppg-1.jpg', 'The bedroom scene in Unity, with the Professor entering'], ['img/ppg-2.jpg', 'The characters gathered by the heart rug'], ['img/ppg-3.jpg', 'Camera close-up during the story, with bubble particles in the air']],
+    did: ['Assembled the Blender scene and characters in Unity and directed the camera work', 'Set up numpad triggers for camera angles and story events, such as the phone ringing and the lights changing', 'Added dialogue, voice lines, background audio and sound effects', 'Programmed keyboard controls (WASD and jump) and trigger zones that set off a surprised facial expression', 'Did rigging work in Unity, a character path animation, bubble particles and an experimental audio-driven lip sync', 'Modelled the beds and nightstand in Blender'],
+    tools: ['Unity', 'C#', 'Blender', 'Mixamo', 'Animation', 'Audio'], links: [] },
+
+  { id: 'mini-jira', cats: ['frontend'], kind: 'Web app · frontend', title: 'Mini-Jira',
+    line: 'A cloud task board for teams. I built the React frontend’s pages and sign-in flow.',
+    meta: ['Cloud Computing', 'Spring 2026', 'Frontend dev'], img: 'img/jira-board.jpg', pos: 'left top',
+    video: { src: 'videos/minijira.mp4', note: 'A walkthrough of the deployed app (team build): signing in, the Kanban board, creating tasks and adding image attachments.' },
+    facts: [['Course', 'Software Cloud Computing'], ['When', 'Spring 2026'], ['Role', 'Frontend developer'], ['Stack', 'React, TypeScript, Tailwind, AWS Cognito']],
+    summary: 'A team task board running on AWS. Managers assign work across teams, and employees only see tasks for their own team. I built the frontend foundation while teammates built the AWS backend and later added the Kanban board.',
+    gallery: [['img/jira-board.jpg', 'The deployed app (team build): Kanban task board'], ['img/jira-task.jpg', 'Create task dialog (team build)'], ['img/jira-attach.jpg', 'Task details with an image attachment stored in S3 (team build)'], ['img/jira-1.jpg', 'My frontend skeleton: dashboard with workspace overview and task stats'], ['img/jira-2.jpg', 'My sign-in page for AWS Cognito'], ['img/jira-3.jpg', 'My settings page'], ['img/jira-4.jpg', 'My profile page']],
+    did: ['Built the frontend skeleton in React and TypeScript: 12 pages including dashboard, tasks, my tasks, projects, teams, profile, settings and permissions', 'Built sign-up, login and logout with AWS Cognito, an auth context, protected routes and an API service layer', 'Created reusable UI components (buttons, checkboxes, toasts, a login card) styled with Tailwind', 'Added an error boundary so one broken view doesn’t take down the app'],
+    tools: ['React', 'TypeScript', 'Vite', 'Tailwind', 'AWS Cognito'], links: [['View on GitHub', 'https://github.com/MunaSchool/MiniJira-Project']] },
+
+  { id: 'travixy', cats: ['mobile'], kind: 'Mobile app · Flutter', title: 'Travixy',
+    line: 'A travel app for finding hidden local places. I built the maps, pins and privacy features.',
+    meta: ['Software Mobile Development', 'Spring 2026', 'Team'], img: 'img/travixy-cover.jpg',
+    facts: [['Course', 'Software Mobile Development'], ['When', 'Spring 2026'], ['Role', 'Mobile developer'], ['Stack', 'Flutter, Firebase, Google Maps']],
+    summary: 'Travixy helps tourists experience a city like a local. People share underrated places, chat with the people who posted them, and get AI-based recommendations.',
+    phones: true,
+    gallery: [['img/travixy-4.jpg', 'Splash screen: “Unlock the City”'], ['img/travixy-1.jpg', 'Onboarding: explore beyond the usual'], ['img/travixy-2.jpg', 'Onboarding: smart recommendations'], ['img/travixy-3.jpg', 'Sign up, sign in or continue as a guest']],
+    did: ['Built pinning places to save for later and a screen to view saved pins', 'Built a map-based location picker and place location views with Google Maps and Geolocator', 'Added persistent login and private trips', 'Wrote the rules for who can see each post’s details', 'Worked through pull requests in a shared GitHub repo'],
+    tools: ['Flutter', 'Dart', 'Firebase', 'Google Maps', 'Provider'], links: [['View on GitHub', 'https://github.com/0NourAhmed0/travixy']] },
+
+  { id: 'hr', cats: ['frontend'], kind: 'Full-stack web app', title: 'HR Management System',
+    line: 'The payroll configuration module of a 7-team HR platform, in Next.js and NestJS.',
+    meta: ['Software Project I', 'Winter 2025', 'Sub-team of 7'], img: 'img/hr-1.jpg', pos: 'center top',
+    facts: [['Course', 'Software Project I'], ['When', 'Winter 2025'], ['My module', 'Payroll Configuration & Policy Setup'], ['Stack', 'Next.js, NestJS, MongoDB']],
+    summary: 'A full HR platform built by seven sub-teams, each owning one module on a shared data model. My sub-team owned payroll configuration: the rules every salary calculation depends on.',
+    gallery: [['img/hr-1.jpg', 'Define a tax rule: name, description, rate and status'], ['img/hr-2.jpg', 'Create a signing bonus for a position'], ['img/hr-3.jpg', 'Tax rules and laws list with status filter'], ['img/hr-4.jpg', 'HR Manager review of insurance brackets']],
+    did: ['Built Next.js pages to configure tax rules, insurance brackets and signing bonuses', 'Built HR Manager screens to review policies and insurance rules', 'Wrote typed API clients and the matching NestJS endpoints', 'Worked within role-based access for payroll specialists, legal admins and managers'],
+    tools: ['Next.js', 'TypeScript', 'NestJS', 'MongoDB', 'JWT'], links: [['View on GitHub', 'https://github.com/ahmed69k/SWP1-HR-Management-Software']] },
+
+  { id: 'forma', cats: ['frontend', 'games'], kind: 'WebGL · frontend', title: 'FORMA',
+    line: 'A 3D character gallery in the browser: rotate, light and texture each model.',
+    meta: ['Computer Graphics', 'Winter 2025', 'Team of 2'], img: 'img/forma-1.jpg',
+    demo: { src: 'demos/forma/index.html', note: 'The real WebGL catalogue. Open the gallery, pick a character and drag to rotate it.' },
+    facts: [['Course', 'Computer Graphics'], ['When', 'Winter 2025'], ['Role', 'Pages, search and styling'], ['Stack', 'WebGL, JavaScript, GLSL']],
+    summary: 'A web catalogue of 3D characters. Each one can be rotated, moved, scaled, lit and textured right in the browser.',
+    gallery: [['img/forma-1.jpg', 'Home page introducing a new character'], ['img/forma-3.jpg', 'Character gallery with search and filters'], ['img/forma-2.jpg', 'The viewer, with lighting and transform controls']],
+    did: ['Built the gallery, guide and character pages', 'Added search on the guide page and a character search on the home page that jumps to the right model', 'Wrote the responsive CSS for every page and a shader loader for the WebGL view'],
+    tools: ['WebGL', 'JavaScript', 'GLSL', 'HTML/CSS'], links: [['View on GitHub', 'https://github.com/salma-sherif-06/3D_Catalogue']] },
+
+  { id: 'pacmaze', cats: ['games', 'frontend'], kind: 'WebGL game', title: 'PacMazeQuest',
+    line: 'A maze game in raw WebGL with a character designer and a 60-second clock.',
+    meta: ['Computer Graphics', 'Fall 2025', 'Team of 2'], img: 'img/pacmaze-1.jpg',
+    demo: { src: 'demos/pacmaze/index.html', note: 'The real WebGL game. Click Start, then use the arrow keys. Click inside the game first so it gets your key presses.' },
+    facts: [['Course', 'Computer Graphics'], ['When', 'Fall 2025'], ['Role', 'Setup, shaders, controls, maze'], ['Stack', 'WebGL, GLSL, JavaScript']],
+    summary: 'Players design their own character from simple shapes, then race through a maze to reach a red ball before 60 seconds run out.',
+    gallery: [['img/pacmaze-1.jpg', 'Start screen']],
+    did: ['Set up the project structure and the frontend', 'Wrote the vertex and fragment shaders', 'Built the keyboard controls and the shape tools for the character designer', 'Fixed the maze rendering'],
+    tools: ['WebGL', 'GLSL', 'JavaScript'], links: [['View on GitHub', 'https://github.com/Venomsvl/PacMazeQuest']] }
+];
+
+const ROOMS = {
+  ux: { kicker: 'The sketchbook', title: 'UX & research', note: 'Where every project starts: interviews, sticky notes, wireframes, and a lot of erasing.', ids: ['arabic-tutor', 'waffarha'] },
+  frontend: { kicker: 'The laptop', title: 'Frontend & web', note: 'Turning designs into real screens people can click. Some of these run live right here.', ids: ['tally', 'mini-jira', 'forma', 'hr'] },
+  mobile: { kicker: 'The phone', title: 'Mobile apps', note: 'Apps that live in your pocket, built in Flutter.', ids: ['waffarha', 'travixy'] },
+  games: { kicker: 'The game console', title: 'Games & 3D', note: 'Levels, riddles, ghosts and a lot of Unity. This is the part I could do all night.', ids: ['crewmate', 'ppg', 'pacmaze', 'forma'] }
+};
+
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= AUDIO ================= */
+/* The music is composed once into a ~1:45 audio buffer (32 bars, four sections) and played as a seamless loop,
+   so it never stops or stutters even when the browser throttles timers. */
+const Sound = (() => {
+  let ctx, master, music, sfx, noiseBuf, loopBuf = null, quickBuf = null, src = null, srcStart = 0, rendering = null, playing = false, enabled = false, duck = 1;
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  function init() {
+    if (ctx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    ctx = new AC(); master = ctx.createGain(); master.gain.value = .9; master.connect(ctx.destination);
+    music = ctx.createGain(); music.gain.value = 0; music.connect(master);
+    sfx = ctx.createGain(); sfx.gain.value = .35; sfx.connect(master);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return true;
+  }
+  function compose(bars) {
+    try { return composeInner(bars); } catch (e) { console.warn('Music could not be prepared:', e); return Promise.resolve(null); }
+  }
+  function composeInner(bars) {
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OAC) return Promise.resolve(null);
+    const sr = 24000, bpm = 76, beat = 60 / bpm, bar = beat * 4, loopLen = bar * bars, tail = 3;
+    const oc = new OAC(2, Math.ceil((loopLen + tail) * sr), sr);
+    const out = oc.createGain(); out.gain.value = .9;
+    const lp = oc.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2800; lp.Q.value = .5;
+    const verbIn = oc.createGain(); verbIn.gain.value = .25; const d1 = oc.createDelay(1); d1.delayTime.value = beat * .75; const fb = oc.createGain(); fb.gain.value = .32; const dl = oc.createBiquadFilter(); dl.type = 'lowpass'; dl.frequency.value = 1800;
+    verbIn.connect(d1); d1.connect(dl); dl.connect(fb); fb.connect(d1); dl.connect(lp);
+    out.connect(lp); lp.connect(oc.destination);
+    const nb = oc.createBuffer(1, sr * 2, sr); const nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    const buses = {};
+    function bus(pan, send) { const k = pan + '|' + send; if (buses[k]) return buses[k]; const g = oc.createGain(); let node = g;
+      if (oc.createStereoPanner) { const p = oc.createStereoPanner(); p.pan.value = pan; g.connect(p); node = p; }
+      node.connect(out); if (send) { const sg = oc.createGain(); sg.gain.value = send; node.connect(sg); sg.connect(verbIn); } return (buses[k] = g); }
+    function tone(type, f, t, dur, vol, atk = .01, pan = 0, send = 0) {
+      const o = oc.createOscillator(), g = oc.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + atk); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g); g.connect(bus(Math.round(pan * 10) / 10, send));
+      o.start(t); o.stop(t + dur + .05); return o;
+    }
+    function noise(t, dur, vol, hp, lpf = 12000) { const s = oc.createBufferSource(); s.buffer = nb; const f = oc.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; const f2 = oc.createBiquadFilter(); f2.type = 'lowpass'; f2.frequency.value = lpf; const g = oc.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(f); f.connect(f2); f2.connect(g); g.connect(out); s.start(t, Math.random()); s.stop(t + dur + .02); }
+    function kick(t, v = .45) { const o = oc.createOscillator(), g = oc.createGain(); o.frequency.setValueAtTime(115, t); o.frequency.exponentialRampToValueAtTime(42, t + .2); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + .34); o.connect(g); g.connect(out); o.start(t); o.stop(t + .36); }
+    // four sections, eight bars each
+    const sections = [
+      { ch: [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]], drums: 1, mel: 1 },      // A: Fmaj7 Em7 Dm7 Cmaj7
+      { ch: [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65]], drums: 1, mel: 2 },      // B: Am7 Fmaj7 Cmaj7 G7
+      { ch: [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]], drums: 2, mel: 3 },      // A': fuller
+      { ch: [[50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59], [57, 60, 64, 67]], drums: 0, mel: 4 }       // C: Dm7 G7 Cmaj7 Am7, breakdown
+    ];
+    let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const scale = [72, 74, 76, 79, 81, 84, 86, 88];
+    const motifs = {};
+    [1, 2, 3, 4].forEach(m => { motifs[m] = Array.from({ length: 16 }, (_, i) => (i % 4 === 0 || rnd() < .42) ? scale[Math.floor(rnd() * (m === 4 ? 5 : 8))] : 0); });
+    const eighth = beat / 2;
+    for (let b = 0; b < bars; b++) {
+      const sec = sections[Math.floor(b / 8)], ch = sec.ch[b % 4], t0 = b * bar;
+      ch.forEach((n, i) => tone('triangle', mtof(n), t0, bar * 1.02, .038, .6, (i - 1.5) * .3, .3));
+      tone('sine', mtof(ch[0] - 12), t0, beat * 1.8, .19, .02); tone('sine', mtof(ch[0] - 12), t0 + beat * 2.5, beat * 1.2, .13, .02); tone('sine', mtof(ch[2] - 12), t0 + beat * 3.25, beat * .7, .1, .02);
+      for (let s = 0; s < 8; s++) {
+        const t = t0 + s * eighth + (s % 2 ? eighth * .08 : 0);
+        if (sec.drums) {
+          if (s === 0 || s === 3 || (s === 5 && b % 2)) kick(t, sec.drums === 2 ? .5 : .42);
+          if (s === 2 || s === 6) noise(t, .16, sec.drums === 2 ? .07 : .055, 1400, 6000);
+          if (s % 2 === 1 || sec.drums === 2) noise(t, .035, .022, 7000);
+        } else if (b % 8 >= 4 && (s === 0 || s === 4)) kick(t, .3);
+        const m = motifs[sec.mel][(b % 2) * 8 + s];
+        if (m && !(sec.mel === 4 && b % 8 < 2)) tone('triangle', mtof(m), t, eighth * 2.4, .045, .006, .2, .5);
+      }
+      if (b % 8 === 7) for (let k = 0; k < 4; k++) tone('sine', mtof(scale[7 - k]), t0 + beat * 2 + k * eighth * .5, .3, .03, .005, -.3, .6);
+    }
+    return oc.startRendering().then(buf => {
+      const L = Math.round(loopLen * sr), T = buf.length - L;
+      const loop = ctx.createBuffer(2, L, sr);
+      for (let c = 0; c < 2; c++) { const a = buf.getChannelData(c), o = loop.getChannelData(c); o.set(a.subarray(0, L)); for (let i = 0; i < T; i++) o[i] += a[L + i]; }
+      return loop;
+    }).catch(() => null);
+  }
+  function play(buf) {
+    if (!playing || !buf) return;
+    if (!src) {
+      src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(music); srcStart = ctx.currentTime + .05; src.start(srcStart);
+      music.gain.cancelScheduledValues(ctx.currentTime); music.gain.setValueAtTime(0, ctx.currentTime); music.gain.linearRampToValueAtTime(.8 * duck, ctx.currentTime + 2);
+      return;
+    }
+    if (src.buffer === buf) return;
+    // swap at the next loop boundary of the playing buffer so the change is seamless
+    const len = src.buffer.duration, at = srcStart + Math.ceil((ctx.currentTime - srcStart + .1) / len) * len;
+    const n = ctx.createBufferSource(); n.buffer = buf; n.loop = true; n.connect(music); n.start(at); src.stop(at); src = n; srcStart = at;
+  }
+  function prepare() {
+    if (rendering) return rendering;
+    rendering = compose(8).then(b => { quickBuf = b; play(quickBuf); return compose(32); }).then(b => { if (b) { loopBuf = b; play(loopBuf); } return b; });
+    return rendering;
+  }
+  function tone(type, f, t, dur, vol, atk = .01) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + atk); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(sfx); o.start(t); o.stop(t + dur + .05); return o; }
+  document.addEventListener('visibilitychange', () => { if (ctx && !document.hidden && playing) ctx.resume(); });
+  addEventListener('pointerdown', () => { if (ctx && ctx.state === 'suspended' && (playing || enabled)) ctx.resume(); });
+  return {
+    get playing() { return playing; }, get enabled() { return enabled; }, get loopSeconds() { return loopBuf ? loopBuf.duration : 0; }, get quickSeconds() { return quickBuf ? quickBuf.duration : 0; },
+    unlock(withSound) { if (!init()) return; ctx.resume(); enabled = withSound; },
+    start() {
+      if (!init()) return; ctx.resume(); enabled = true; if (playing) return; playing = true;
+      if (loopBuf || quickBuf) play(loopBuf || quickBuf);
+      if (!loopBuf) prepare().then(() => { if (playing) play(loopBuf || quickBuf); });
+    },
+    stop() {
+      if (!ctx || !playing) return; playing = false; const s = src; src = null;
+      music.gain.cancelScheduledValues(ctx.currentTime); music.gain.setValueAtTime(music.gain.value, ctx.currentTime); music.gain.linearRampToValueAtTime(0, ctx.currentTime + .8);
+      if (s) setTimeout(() => { try { s.stop(); } catch (e) {} }, 900);
+    },
+    duck(on) { duck = on ? .12 : 1; if (!ctx || !playing) return; music.gain.cancelScheduledValues(ctx.currentTime); music.gain.setValueAtTime(music.gain.value, ctx.currentTime); music.gain.linearRampToValueAtTime(.8 * duck, ctx.currentTime + .6); },
+    blip() { if (!enabled || !ctx) return; const t = ctx.currentTime, o = tone('sine', 1250, t, .08, .14); o.frequency.exponentialRampToValueAtTime(880, t + .07); },
+    pop() { if (!enabled || !ctx) return; const t = ctx.currentTime, o = tone('triangle', 420, t, .14, .28); o.frequency.exponentialRampToValueAtTime(900, t + .1); },
+    swish() { if (!enabled || !ctx) return; const t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = noiseBuf; const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(3500, t + .3); const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.22, t + .08); g.gain.exponentialRampToValueAtTime(.0001, t + .35); s.connect(f); f.connect(g); g.connect(sfx); s.start(t); s.stop(t + .4); },
+    jump() { if (!enabled || !ctx) return; const t = ctx.currentTime, o = tone('square', 300, t, .16, .07); o.frequency.exponentialRampToValueAtTime(720, t + .12); },
+    coin() { if (!enabled || !ctx) return; const t = ctx.currentTime; tone('square', 988, t, .08, .06); tone('square', 1319, t + .08, .18, .06); },
+    oops() { if (!enabled || !ctx) return; const t = ctx.currentTime, o = tone('sawtooth', 300, t, .4, .08); o.frequency.exponentialRampToValueAtTime(90, t + .35); }
+  };
+})();
+
+function setMusic(on) {
+  on ? Sound.start() : Sound.stop();
+  $('#musicBtn').setAttribute('aria-pressed', String(on));
+  $('#musicLbl').textContent = on ? 'Music on' : 'Music off';
+}
+$('#musicBtn').addEventListener('click', () => { setMusic(!Sound.playing); Sound.pop(); });
+
+/* ================= YARN CURSOR ================= */
+(() => {
+  const cv = $('#yarn'), cx = cv.getContext('2d'); const pts = []; let w, h, dpr;
+  const fine = matchMedia('(pointer: fine)').matches;
+  function size() { dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  if (!fine || reduce) return;
+  addEventListener('pointermove', e => { pts.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (pts.length > 40) pts.shift(); });
+  (function draw() {
+    const now = performance.now(); while (pts.length && now - pts[0].t > 650) pts.shift();
+    cx.clearRect(0, 0, w, h);
+    if (pts.length > 2) {
+      cx.lineCap = 'round'; cx.lineJoin = 'round';
+      for (let pass = 0; pass < 2; pass++) {
+        cx.beginPath(); cx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i].x + pts[i + 1].x) / 2, my = (pts[i].y + pts[i + 1].y) / 2; cx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my); }
+        cx.strokeStyle = pass ? 'rgba(217,79,134,.9)' : 'rgba(255,122,168,.85)'; cx.lineWidth = pass ? 1.4 : 4; cx.setLineDash(pass ? [4, 5] : []);
+        cx.stroke();
+      }
+      const p = pts[pts.length - 1]; cx.setLineDash([]); cx.fillStyle = '#ff7aa8'; cx.beginPath(); cx.arc(p.x, p.y, 5, 0, Math.PI * 2); cx.fill();
+    }
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ================= DRAWERS ================= */
+const drawer = $('#drawer'), drawerBody = $('#drawerBody');
+let currentDrawer = null;
+function polaroid(p) {
+  return `<button class="polaroid" type="button" data-case="${p.id}"><div class="ph"><img src="${p.img}" alt="" loading="lazy" style="object-position:${p.pos || 'center'}"></div>
+    <h3>${esc(p.title)}</h3><p>${esc(p.line)}</p><div class="meta">${p.demo ? '<span class="chip live">Live demo</span>' : ''}${p.video ? '<span class="chip vid">Video</span>' : ''}${p.meta.map(m => `<span class="chip">${esc(m)}</span>`).join('')}</div></button>`;
+}
+function openDrawer(key) {
+  currentDrawer = key; let html = '';
+  const head = (kicker, title) => `<div class="dhead"><div><div class="kicker">${esc(kicker)}</div><h2 id="drawerTitle">${esc(title)}</h2></div><button class="close" type="button" data-close="drawer">Close</button></div>`;
+  if (ROOMS[key]) {
+    const r = ROOMS[key];
+    html = head(r.kicker, r.title) + `<p class="note">${esc(r.note)}</p><div class="cards">${r.ids.map(id => polaroid(PROJECTS.find(p => p.id === id))).join('')}</div>`;
+  } else if (key === 'about') {
+    html = head('The yarn basket', 'Hi, I’m Lana') + `<div class="about">
+      <p>I’m a fourth-year Media Informatics student at the German International University in Cairo. I make things: apps, websites, games, and, when the laptop is closed, crochet.</p>
+      <p>I think design and crochet have a lot in common. You follow a pattern, work in small loops, and unravel a row the moment it doesn’t feel right. That’s how I work on screens too: research, sketch, test, redo.</p>
+      <h3>Things I love making</h3>
+      <div class="loves">
+        <div class="love"><b>Interfaces</b><span>Research, wireframes, and the tiny details that make an app feel friendly.</span></div>
+        <div class="love"><b>Games</b><span>Level design, riddles and atmosphere. I built a whole haunted house in Unity.</span></div>
+        <div class="love"><b>Frontend</b><span>Turning my designs into real, responsive screens in Angular and React.</span></div>
+        <div class="love"><b>Crochet &amp; crafts</b><span>Yarn, hooks and patience. Making something real with my hands.</span></div>
+      </div>
+      <h3>My toolbox</h3>
+      <div class="yarnchips">${['Figma', 'FigJam', 'User research', 'Usability testing', 'A/B testing', 'Prototyping', 'Design systems'].map(s => `<span style="--c:var(--yarn)">${s}</span>`).join('')}${['HTML', 'CSS/SCSS', 'TypeScript', 'Angular', 'React', 'Next.js', 'Tailwind', 'Flutter', 'Firebase'].map(s => `<span style="--c:#5fb487">${s}</span>`).join('')}${['Unity', 'C#', 'Blender', 'WebGL', 'GLSL'].map(s => `<span style="--c:#e0a92e">${s}</span>`).join('')}${['NestJS', 'MongoDB', 'MySQL', 'Git'].map(s => `<span style="--c:#8a7fb0">${s}</span>`).join('')}</div>
+      <h3>School</h3>
+      <p><b>BSc Media Informatics</b>, German International University (GIU), Cairo, 2023 – 2027.<br>Arabic (native) and English (fluent, C2).</p>
+      <div class="sticky">Currently looking for a Spring 2027 internship in UI/UX design or frontend development. Let’s make something together!</div>
+      <div class="row" style="margin-top:22px"><button class="pbtn pink" type="button" data-open="contact">Say hi</button><button class="pbtn green" type="button" data-open="play">Play Yarn Run</button></div></div>`;
+  } else if (key === 'contact') {
+    html = head('The envelope', 'Say hi') + `<div class="letter" style="margin-top:18px">
+      <p>Dear you,</p><p>Thanks for visiting my studio! If you have an internship, a project, or just want to talk about games and design, I’d love to hear from you.</p>
+      <div class="mail"><code id="email">lana.hatemelgayed@gmail.com</code><button class="pbtn" type="button" id="copyEmail">Copy</button><span id="copied" aria-live="polite" style="font-family:var(--hand);font-size:20px"></span></div>
+      <div class="row"><a class="pbtn pink" href="https://www.linkedin.com/in/lanahatem" target="_blank" rel="noopener">LinkedIn ↗</a><a class="pbtn green" href="https://github.com/Venomsvl" target="_blank" rel="noopener">GitHub ↗</a><a class="pbtn" href="https://www.behance.net/gallery/240728603/Arabic-Tutor-App" target="_blank" rel="noopener">Behance ↗</a></div>
+      <p style="font-family:var(--hand);font-size:26px;margin:18px 0 0">Love, Lana</p></div>`;
+  }
+  drawerBody.innerHTML = html;
+  drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); drawer.scrollTop = 0;
+  document.querySelectorAll('.dock button').forEach(b => b.classList.toggle('on', b.dataset.open === key));
+  Sound.swish(); Studio.focus(key);
+  setTimeout(() => { const c = drawer.querySelector('.close'); if (c) c.focus({ preventScroll: true }); }, 60);
+}
+function closeDrawer() {
+  drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); currentDrawer = null;
+  document.querySelectorAll('.dock button').forEach(b => b.classList.remove('on')); Studio.focus(null);
+}
+
+function openWork(filter) {
+  $('#allwork').classList.add('open'); renderAll(filter || 'all'); closeDrawer(); Sound.swish(); updatePause();
+}
+function renderAll(f) {
+  document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+  const list = PROJECTS.filter(p => f === 'all' || (f === 'live' ? p.demo : p.cats.includes(f)));
+  $('#awGrid').innerHTML = list.map(polaroid).join('');
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { renderAll(b.dataset.f); Sound.blip(); } });
+
+/* ================= CASE STUDY ================= */
+const dlg = $('#cs'), csBody = $('#csBody');
+function openCase(id, push) {
+  const p = PROJECTS.find(x => x.id === id); if (!p) return;
+  const figs = l => l.map(([s, c]) => `<figure style="margin:0"><img src="${s}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+  csBody.innerHTML = `
+    <div class="cs-top"><span class="kicker">${esc(p.kind)}</span><button class="close" type="button" data-close="case">Close</button></div>
+    <h2 id="cs-title">${esc(p.title)}</h2>
+    <p class="sum">${esc(p.summary)}</p>
+    ${p.demo ? `<div class="livebox"><div><b>Try it live</b><p>${esc(p.demo.note)}</p></div><button class="pbtn" type="button" data-demo="${p.id}">Open the demo ▶</button></div>` : ''}
+    ${p.video ? `<div class="livebox video"><div><b>Watch it</b><p>${esc(p.video.note)}</p></div><button class="pbtn" type="button" data-video="${p.id}">Play the video ▶</button></div>` : ''}
+    <dl>${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    ${p.gallery ? `<div class="gallery${p.phones ? ' phones' : ''}${p.devices ? ' devices' : ''}">${figs(p.gallery)}</div>` : ''}
+    ${p.process ? `<h3>The process</h3><div class="gallery">${figs(p.process)}</div>` : ''}
+    <h3>What I did</h3><ul>${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+    <h3>Tools</h3><div class="tools">${p.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    ${p.links.length ? `<div class="row">${p.links.map(([t, u]) => `<a class="pbtn pink" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>` : ''}`;
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; Sound.pop(); updatePause();
+  if (push && location.hash !== '#' + p.id) location.hash = p.id;
+}
+dlg.addEventListener('close', () => { updatePause(); if (PROJECTS.some(p => '#' + p.id === location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* ================= DEMOS ================= */
+function updatePause() { Studio.pause($('#demo').open || $('#game').open || dlg.open || $('#allwork').classList.contains('open')); }
+function openDemo(id, kind) {
+  const p = PROJECTS.find(x => x.id === id), isVid = kind === 'video'; if (!p || !(isVid ? p.video : p.demo)) return;
+  const d = isVid ? p.video : p.demo;
+  $('#demoTitle').textContent = p.title + (isVid ? ' (video)' : ' (live)'); $('#demoNote').textContent = d.note;
+  const f = $('#demoFrame'); f.className = 'demo-frame' + (!isVid && d.phone ? ' phone' : '');
+  f.innerHTML = isVid ? `<video src="${d.src}" controls autoplay playsinline preload="auto"></video>` : `<iframe src="${d.src}" title="${esc(p.title)} live demo" allow="fullscreen; autoplay"></iframe>`;
+  const box = $('#demo'); if (!box.open) box.showModal();
+  if (isVid) Sound.duck(true); Sound.pop(); updatePause();
+  setTimeout(() => { const fr = f.querySelector('iframe'); if (fr) fr.focus(); else $('#demoClose').focus(); }, 300);
+}
+function closeDemo() { const box = $('#demo'); if (box.open) box.close(); }
+$('#demo').addEventListener('close', () => { $('#demoFrame').innerHTML = ''; Sound.duck(false); updatePause(); });
+$('#demoClose').addEventListener('click', closeDemo);
+
+/* ================= GLOBAL CLICKS ================= */
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]');
+  if (o) { const k = o.dataset.open; Sound.pop(); if (k === 'work') openWork(); else if (k === 'play') { closeDrawer(); Game.open(); } else openDrawer(k); return; }
+  const c = e.target.closest('[data-close]');
+  if (c) { const k = c.dataset.close; if (k === 'drawer') closeDrawer(); if (k === 'work') { $('#allwork').classList.remove('open'); updatePause(); } if (k === 'case') dlg.close(); Sound.blip(); return; }
+  const cs = e.target.closest('[data-case]'); if (cs) { openCase(cs.dataset.case, true); return; }
+  const dm = e.target.closest('[data-demo]'); if (dm) { openDemo(dm.dataset.demo, 'live'); return; }
+  const vd = e.target.closest('[data-video]'); if (vd) { openDemo(vd.dataset.video, 'video'); return; }
+  if (e.target.id === 'copyEmail') {
+    const em = $('#email').textContent, done = m => { $('#copied').textContent = m; };
+    navigator.clipboard.writeText(em).then(() => done('Copied!'), () => { const r = document.createRange(); r.selectNodeContents($('#email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected, press Ctrl+C'); });
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if ($('#demo').open || $('#game').open || dlg.open) return;
+  else if ($('#allwork').classList.contains('open')) { $('#allwork').classList.remove('open'); updatePause(); }
+  else if (currentDrawer) closeDrawer();
+});
+document.addEventListener('mouseover', e => { const b = e.target.closest('.polaroid, .dock button, .hbtn, .pbtn'); if (b && !b.contains(e.relatedTarget)) Sound.blip(); });
+
+/* ================= YARN RUN (mini-game) ================= */
+const Game = (() => {
+  const cv = $('#gameCanvas'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+  const W = 320, H = 160, GROUND = 128;
+  let raf = null, st;
+  function reset() { st = { y: GROUND, vy: 0, t: 0, speed: 2.4, obs: [], hearts: [], score: 0, best: st ? st.best : 0, over: false, started: false, spin: 0 }; }
+  function jump() { if (!st.started) { st.started = true; } if (st.over) { reset(); st.started = true; return; } if (st.y >= GROUND - .5) { st.vy = -5.6; Sound.jump(); } }
+  function frame() {
+    const s = st; s.t++;
+    if (s.started && !s.over) {
+      s.speed = 2.4 + s.t / 900; s.vy += .3; s.y = Math.min(GROUND, s.y + s.vy); if (s.y >= GROUND) s.vy = 0; s.spin += s.speed * .08;
+      if (s.t % Math.max(46, 92 - Math.floor(s.t / 120)) === 0) s.obs.push({ x: W + 10, h: 14 + Math.random() * 16 });
+      if (s.t % 70 === 35) s.hearts.push({ x: W + 10, y: GROUND - 34 - Math.random() * 30, got: false });
+      s.obs.forEach(o => o.x -= s.speed); s.hearts.forEach(h => h.x -= s.speed);
+      s.obs = s.obs.filter(o => o.x > -20); s.hearts = s.hearts.filter(h => h.x > -20 && !h.got);
+      s.obs.forEach(o => { if (Math.abs(o.x - 40) < 11 && s.y > GROUND - o.h + 2) { s.over = true; s.best = Math.max(s.best, s.score); Sound.oops(); } });
+      s.hearts.forEach(h => { if (Math.abs(h.x - 40) < 12 && Math.abs(h.y - (s.y - 9)) < 14) { h.got = true; s.score += 10; Sound.coin(); } });
+      if (s.t % 30 === 0) s.score++;
+    }
+    // draw
+    g.fillStyle = '#2b2140'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#3a2d5c'; for (let i = 0; i < 12; i++) { const x = ((i * 53 - s.t * .4) % (W + 40) + W + 40) % (W + 40) - 20; g.fillRect(Math.floor(x), 30 + (i * 17) % 50, 2, 2); }
+    g.fillStyle = '#ffd166'; g.beginPath(); g.arc(270, 34, 12, 0, 7); g.fill(); g.fillStyle = '#2b2140'; g.beginPath(); g.arc(276, 30, 11, 0, 7); g.fill();
+    g.fillStyle = '#8fcfa8'; g.fillRect(0, GROUND + 9, W, H - GROUND); g.fillStyle = '#6bb38a'; for (let x = -((s.t * s.speed) % 16); x < W; x += 16) g.fillRect(Math.floor(x), GROUND + 9, 8, 3);
+    s.obs.forEach(o => { g.fillStyle = '#c9c3d8'; g.fillRect(Math.floor(o.x) - 2, GROUND + 9 - o.h, 4, o.h); g.fillStyle = '#ff7aa8'; g.fillRect(Math.floor(o.x) - 4, GROUND + 9 - o.h - 4, 8, 5); });
+    s.hearts.forEach(h => { const x = Math.floor(h.x), y = Math.floor(h.y); g.fillStyle = '#ff7aa8'; g.fillRect(x - 5, y - 3, 4, 4); g.fillRect(x + 1, y - 3, 4, 4); g.fillRect(x - 5, y, 10, 3); g.fillRect(x - 3, y + 3, 6, 2); g.fillRect(x - 1, y + 5, 2, 2); });
+    const by = Math.floor(s.y) - 1; g.fillStyle = '#ff7aa8'; g.beginPath(); g.arc(40, by, 9, 0, 7); g.fill();
+    g.strokeStyle = '#d94f86'; g.lineWidth = 2; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(40, by, 9, s.spin + k * 2.1, s.spin + k * 2.1 + 1.6); g.stroke(); }
+    g.strokeStyle = '#ff7aa8'; g.beginPath(); g.moveTo(31, by + 4); g.quadraticCurveTo(20, by + 10, 8, by + 6 + Math.sin(s.t * .2) * 3); g.stroke();
+    g.fillStyle = '#fff7ec'; g.font = '10px "Space Mono", monospace'; g.textAlign = 'left'; g.fillText('HEARTS + DISTANCE: ' + s.score, 8, 16); g.textAlign = 'right'; g.fillText('BEST: ' + s.best, W - 8, 16);
+    g.textAlign = 'center';
+    if (!s.started) { g.font = '14px "Space Mono", monospace'; g.fillText('PRESS SPACE OR TAP TO START', W / 2, 78); }
+    if (s.over) { g.font = '16px "Space Mono", monospace'; g.fillText('TANGLED!', W / 2, 70); g.font = '10px "Space Mono", monospace'; g.fillText('press space or tap to try again', W / 2, 88); }
+    raf = requestAnimationFrame(frame);
+  }
+  const key = e => { if ($('#game').open && (e.code === 'Space' || e.key === 'ArrowUp')) { e.preventDefault(); jump(); } };
+  addEventListener('keydown', key); cv.addEventListener('pointerdown', e => { e.preventDefault(); jump(); });
+  return {
+    open() { reset(); const d = $('#game'); if (!d.open) d.showModal(); cancelAnimationFrame(raf); frame(); updatePause(); setTimeout(() => $('#gameClose').focus(), 50); },
+    close() { const d = $('#game'); if (d.open) d.close(); },
+    stop() { cancelAnimationFrame(raf); }
+  };
+})();
+$('#gameClose').addEventListener('click', () => Game.close());
+$('#game').addEventListener('close', () => { Game.stop(); updatePause(); });
+
+/* ================= 3D STUDIO ================= */
+const Studio = (() => {
+  const api = { ready: false, focus() {}, setLights() {}, pause() {} };
+  if (!window.THREE) return api;
+  const canvas = $('#scene');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch (e) { return api; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#1b1631'); scene.fog = new THREE.Fog('#1b1631', 22, 40);
+  const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+  const HOME_T = new THREE.Vector3(-.4, 1.7, -.6), HOME_DIR = new THREE.Vector3(10.5, 7.4, 10.5);
+  let homeP = HOME_T.clone().add(HOME_DIR);
+  const camT = HOME_T.clone(), wantT = HOME_T.clone(), wantP = homeP.clone();
+  camera.position.copy(homeP);
+
+  const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: o.r ?? .85, metalness: o.m ?? 0, emissive: o.e || 0x000000, emissiveIntensity: o.ei ?? 1, map: o.map || null, transparent: !!o.t, opacity: o.op ?? 1 });
+  function mesh(geo, m, x, y, z, parent, shadow = true) { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = shadow; me.receiveShadow = true; (parent || scene).add(me); return me; }
+  const box = (w, h, d, m, x, y, z, p) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, p);
+  const cyl = (rt, rb, h, m, x, y, z, p, seg = 24) => mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m, x, y, z, p);
+  const sph = (r, m, x, y, z, p) => mesh(new THREE.SphereGeometry(r, 24, 18), m, x, y, z, p);
+  function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; t.userData = { c, g }; return t; }
+
+  /* lights */
+  const hemi = new THREE.HemisphereLight('#b8a9ff', '#3a2a24', .55); scene.add(hemi);
+  const moon = new THREE.DirectionalLight('#9fb4ff', .55); moon.position.set(-8, 10, 4); moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024);
+  Object.assign(moon.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); scene.add(moon);
+  const fill = new THREE.PointLight('#ff9ec4', .5, 14); fill.position.set(3, 4, 3); scene.add(fill);
+
+  /* room */
+  const floorTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#b7825a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#ae7b54' : '#bd8a61'; g.fillRect(0, i * 64, w, 62); g.fillStyle = '#8f5f3d'; g.fillRect(0, i * 64 + 62, w, 2); g.fillRect(((i * 197) % 400) + 40, i * 64, 2, 62); } });
+  floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(2, 2);
+  const floor = mesh(new THREE.BoxGeometry(10, .2, 10), mat('#ffffff', { map: floorTex, r: .7 }), 0, -.1, 0, null, false);
+  const wallTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#4a3c78'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,209,102,.22)'; for (let y = 16; y < h; y += 32) for (let x = (y / 32 % 2) * 16 + 8; x < w; x += 32) { g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); } });
+  wallTex.wrapS = wallTex.wrapT = THREE.RepeatWrapping; wallTex.repeat.set(4, 2.6);
+  const wallMat = mat('#ffffff', { map: wallTex, r: .95 });
+  box(10, 6.4, .2, wallMat, 0, 3.1, -5.1); box(.2, 6.4, 10, wallMat, -5.1, 3.1, 0);
+  box(10, .3, .3, mat('#2f2552'), 0, .15, -4.85); box(.3, .3, 10, mat('#2f2552'), -4.85, .15, 0);
+  const rugTex = canvasTex(256, 256, (g, w, h) => { const cols = ['#ffb38a', '#ff7aa8', '#ffd166', '#8fcfa8', '#ffb38a', '#ff7aa8']; cols.forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(128, 128, 128 - i * 20, 0, 7); g.fill(); }); });
+  mesh(new THREE.CylinderGeometry(2.5, 2.5, .05, 48), mat('#ffffff', { map: rugTex }), .7, .03, .6, null, false);
+
+  const HOT = {};
+  function hot(key, obj, anchor, label, sub) { obj.traverse(o => { if (o.isMesh) o.userData.hot = key; }); HOT[key] = { obj, anchor: new THREE.Vector3(...anchor), label, sub, base: obj.position.clone(), lift: 0 }; }
+
+  /* desk */
+  const wood = mat('#8a5a3c', { r: .6 }), woodL = mat('#a8714b', { r: .6 });
+  box(4.6, .14, 1.7, woodL, .6, 1.55, -3.95); [[-1.55, -4.65], [2.75, -4.65], [-1.55, -3.25], [2.75, -3.25]].forEach(([x, z]) => box(.12, 1.5, .12, wood, x, .75, z));
+  box(1.2, .9, 1.4, wood, 2.1, .95, -3.95);
+  const chair = new THREE.Group(); scene.add(chair); chair.position.set(.7, 0, -2.3); chair.rotation.y = .3;
+  box(1, .12, 1, mat('#ff7aa8'), 0, .95, 0, chair); box(1, 1, .12, mat('#ff7aa8'), 0, 1.5, -.45, chair); cyl(.06, .06, .9, mat('#3b3157', { m: .4, r: .4 }), 0, .45, 0, chair); cyl(.45, .45, .06, mat('#3b3157'), 0, .05, 0, chair);
+
+  /* laptop */
+  const laptop = new THREE.Group(); scene.add(laptop); laptop.position.set(1.45, 1.63, -3.85); laptop.rotation.y = -.12;
+  box(1.35, .06, .92, mat('#cfc8dd', { m: .5, r: .35 }), 0, 0, 0, laptop);
+  const lid = new THREE.Group(); laptop.add(lid); lid.position.set(0, .03, -.45); lid.rotation.x = -.28;
+  box(1.35, .88, .05, mat('#cfc8dd', { m: .5, r: .35 }), 0, .44, 0, lid);
+  const code = canvasTex(512, 330, () => {});
+  const codeLines = Array.from({ length: 40 }, () => ({ ind: Math.floor(Math.random() * 4), toks: Array.from({ length: 1 + Math.floor(Math.random() * 4) }, () => ({ w: 20 + Math.random() * 70, c: ['#ff7aa8', '#8fcfa8', '#ffd166', '#b9a8ff', '#fff7ec'][Math.floor(Math.random() * 5)] })) }));
+  let codeOff = 0;
+  function drawCode() { const { g } = code.userData; g.fillStyle = '#1e1833'; g.fillRect(0, 0, 512, 330); g.fillStyle = '#2b2348'; g.fillRect(0, 0, 512, 26); ['#ff6b6b', '#ffd166', '#8fcfa8'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(16 + i * 16, 13, 5, 0, 7); g.fill(); }); g.fillStyle = '#fff7ec'; g.font = '13px monospace'; g.fillText('studio.component.ts', 70, 18);
+    for (let i = 0; i < 16; i++) { const L = codeLines[(i + codeOff) % codeLines.length]; const y = 44 + i * 18; g.fillStyle = '#6b6090'; g.fillText(String(i + 1 + codeOff).padStart(3, ' '), 6, y + 6); let x = 46 + L.ind * 18; L.toks.forEach(t => { g.fillStyle = t.c; g.fillRect(x, y - 2, t.w, 8); x += t.w + 8; }); }
+    if (Math.floor(performance.now() / 500) % 2) { g.fillStyle = '#fff7ec'; g.fillRect(46, 44 + 15 * 18 - 4, 8, 12); } code.needsUpdate = true; }
+  drawCode();
+  mesh(new THREE.PlaneGeometry(1.22, .76), new THREE.MeshBasicMaterial({ map: code }), 0, .45, .03, lid, false);
+  const screenGlow = new THREE.PointLight('#b9a8ff', .6, 3); screenGlow.position.set(0, .5, .5); lid.add(screenGlow);
+  hot('frontend', laptop, [1.45, 2.75, -3.9], 'The laptop', 'Frontend & web');
+
+  /* sketchbook */
+  const sketch = new THREE.Group(); scene.add(sketch); sketch.position.set(-.95, 1.64, -3.45); sketch.rotation.y = .5;
+  box(1.15, .06, .82, mat('#2a2140'), 0, 0, 0, sketch);
+  const sk = canvasTex(512, 360, (g, w, h) => { g.fillStyle = '#fffaf2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e8dcc8'; for (let y = 20; y < h; y += 22) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } g.strokeStyle = '#3a3150'; g.lineWidth = 3; g.lineJoin = 'round';
+    const phone = (x, y) => { g.strokeRect(x, y, 80, 150); g.strokeRect(x + 10, y + 22, 60, 26); g.beginPath(); g.arc(x + 40, y + 80, 16, 0, 7); g.stroke(); g.strokeRect(x + 10, y + 108, 60, 16); };
+    phone(40, 90); phone(170, 90); g.strokeStyle = '#ff7aa8'; g.beginPath(); g.moveTo(125, 160); g.quadraticCurveTo(145, 140, 165, 160); g.stroke(); g.beginPath(); g.moveTo(158, 152); g.lineTo(166, 161); g.lineTo(156, 166); g.stroke();
+    g.fillStyle = '#3a3150'; g.font = 'bold 30px "Caveat", cursive'; g.fillText('onboarding v2 !!', 300, 60); g.font = '24px "Caveat", cursive'; g.fillText('- bigger buttons', 300, 120); g.fillText('- test w/ 5 users', 300, 150); g.fillText('- add streaks?', 300, 180);
+    g.fillStyle = '#ffd166'; g.globalAlpha = .9; g.fillRect(320, 220, 130, 100); g.globalAlpha = 1; g.fillStyle = '#3a3150'; g.font = '24px "Caveat", cursive'; g.fillText('users loved', 332, 260); g.fillText('the quiz :)', 332, 290); });
+  mesh(new THREE.PlaneGeometry(1.08, .76).rotateX(-Math.PI / 2), mat('#ffffff', { map: sk, r: 1 }), 0, .035, 0, sketch, false);
+  const pencil = cyl(.025, .025, .8, mat('#ffd166'), .2, .07, .55, sketch, 8); pencil.rotation.z = Math.PI / 2; pencil.rotation.y = .5;
+  hot('ux', sketch, [-.95, 2.15, -3.45], 'The sketchbook', 'UX & research');
+
+  /* phone on stand */
+  const phoneG = new THREE.Group(); scene.add(phoneG); phoneG.position.set(2.75, 1.62, -3.55); phoneG.rotation.y = -.45;
+  box(.42, .08, .32, mat('#ff7aa8'), 0, .04, 0, phoneG);
+  const ph = new THREE.Group(); phoneG.add(ph); ph.position.set(0, .45, -.04); ph.rotation.x = -.18;
+  box(.38, .76, .04, mat('#20192e', { r: .3, m: .3 }), 0, 0, 0, ph);
+  const appTex = canvasTex(180, 360, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#3d8f6a'); gr.addColorStop(1, '#215c45'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#ffd166'; g.font = 'bold 26px sans-serif'; g.fillText('ض', 76, 70); g.fillStyle = 'rgba(255,255,255,.85)'; [[20, 100, 140, 40], [20, 156, 64, 64], [96, 156, 64, 64], [20, 236, 140, 34], [20, 282, 140, 34]].forEach(([x, y, ww, hh], i) => { g.fillStyle = ['#a65d58', '#d4b324', '#9dbfb0', '#f08a5d', '#9dbfb0'][i]; g.fillRect(x, y, ww, hh); }); g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(16, 330, 148, 22); });
+  mesh(new THREE.PlaneGeometry(.33, .7), new THREE.MeshBasicMaterial({ map: appTex }), 0, 0, .021, ph, false);
+  hot('mobile', phoneG, [2.75, 2.45, -3.55], 'The phone', 'Mobile apps');
+
+  /* lamp */
+  const lamp = new THREE.Group(); scene.add(lamp); lamp.position.set(-1.55, 1.62, -4.4);
+  cyl(.28, .32, .08, mat('#ffd166', { r: .4 }), 0, .04, 0, lamp); const arm1 = cyl(.04, .04, 1.1, mat('#ffd166', { r: .4 }), .15, .58, 0, lamp, 10); arm1.rotation.z = -.28;
+  const arm2 = cyl(.04, .04, .8, mat('#ffd166', { r: .4 }), .55, 1.18, 0, lamp, 10); arm2.rotation.z = -1.1;
+  const shade = mesh(new THREE.ConeGeometry(.3, .4, 24, 1, true), mat('#ff7aa8', { r: .6 }), .9, 1.28, 0, lamp); shade.rotation.z = .5; shade.material.side = THREE.DoubleSide;
+  const bulb = sph(.09, new THREE.MeshBasicMaterial({ color: '#fff3c4' }), .95, 1.2, 0, lamp);
+  const lampLight = new THREE.PointLight('#ffcf8a', 1.35, 8, 1.6); lampLight.position.set(.95, 1.1, .2); lampLight.castShadow = true; lampLight.shadow.mapSize.set(512, 512); lamp.add(lampLight);
+  hot('lamp', lamp, [-1.1, 3.2, -4.3], 'The lamp', 'Lights on / off');
+  cyl(.16, .14, .3, mat('#8fcfa8'), .35, 1.77, -4.4);
+
+  /* pinboard with polaroids */
+  const board = new THREE.Group(); scene.add(board); board.position.set(-1.6, 3.55, -4.97);
+  box(2.9, 1.8, .08, mat('#c49a6c', { r: 1 }), 0, 0, 0, board); box(3.02, 1.92, .05, mat('#6b4a33'), 0, 0, -.03, board);
+  const loader = new THREE.TextureLoader();
+  [['img/crewmate-1.jpg', -.95, .35, -.06], ['img/arabic-cover.jpg', .05, .4, .05], ['img/tally-1.jpg', .95, .32, -.04], ['img/ppg-1.jpg', -.5, -.45, .07], ['img/travixy-cover.jpg', .5, -.42, -.05]].forEach(([src, x, y, r]) => {
+    const p = new THREE.Group(); board.add(p); p.position.set(x, y, .06); p.rotation.z = r;
+    box(.78, .7, .01, mat('#ffffff', { r: 1 }), 0, 0, 0, p);
+    const tx = loader.load(src); tx.encoding = THREE.sRGBEncoding;
+    mesh(new THREE.PlaneGeometry(.68, .48), new THREE.MeshBasicMaterial({ map: tx }), 0, .06, .011, p, false);
+    sph(.04, mat('#ff7aa8', { r: .3 }), 0, .3, .03, p);
+  });
+  hot('work', board, [-1.6, 4.6, -4.8], 'The pinboard', 'All my work');
+
+  /* envelope */
+  const env = new THREE.Group(); scene.add(env); env.position.set(.4, 3.0, -4.93); env.rotation.z = .12;
+  box(.7, .46, .03, mat('#fff7ec', { r: 1 }), 0, 0, 0, env);
+  const flap = mesh(new THREE.CircleGeometry(.36, 3), mat('#f2e2c9', { r: 1 }), 0, .1, .02, env); flap.rotation.z = -Math.PI / 2; flap.scale.set(.65, 1, 1);
+  sph(.06, mat('#ff4f7e', { r: .4 }), 0, -.02, .05, env);
+  hot('contact', env, [.4, 3.55, -4.85], 'The envelope', 'Say hi');
+
+  /* window */
+  const win = new THREE.Group(); scene.add(win); win.position.set(-4.98, 3.5, -1.1); win.rotation.y = Math.PI / 2;
+  const skyTex = canvasTex(256, 200, () => {});
+  function drawSky(day) { const { g } = skyTex.userData; const gr = g.createLinearGradient(0, 0, 0, 200);
+    if (day) { gr.addColorStop(0, '#7ec8ff'); gr.addColorStop(1, '#ffe2c4'); } else { gr.addColorStop(0, '#0f0b26'); gr.addColorStop(1, '#3b2c6b'); }
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 200);
+    if (day) { g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(190, 50, 22, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.9)'; [[60, 60], [90, 52], [120, 64]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill(); }); }
+    else { g.fillStyle = '#fff3c4'; g.beginPath(); g.arc(190, 52, 20, 0, 7); g.fill(); g.fillStyle = '#0f0b26'; g.beginPath(); g.arc(200, 46, 18, 0, 7); g.fill(); g.fillStyle = '#fff'; for (let i = 0; i < 40; i++) g.fillRect((i * 67) % 256, (i * 37) % 150, 2, 2); }
+    g.fillStyle = day ? '#5b8f6e' : '#1d1638'; for (let x = 0; x < 256; x += 22) { g.fillRect(x, 150 - (x * 13 % 40), 18, 60); } skyTex.needsUpdate = true; }
+  drawSky(false);
+  mesh(new THREE.PlaneGeometry(2.1, 1.7), new THREE.MeshBasicMaterial({ map: skyTex }), 0, 0, .02, win, false);
+  const frameM = mat('#fff7ec'); box(2.3, .1, .1, frameM, 0, .9, .05, win); box(2.3, .1, .1, frameM, 0, -.9, .05, win); box(.1, 1.9, .1, frameM, -1.1, 0, .05, win); box(.1, 1.9, .1, frameM, 1.1, 0, .05, win); box(.06, 1.8, .06, frameM, 0, 0, .06, win); box(2.2, .06, .06, frameM, 0, 0, .06, win);
+  box(2.5, .1, .35, frameM, 0, -.98, .18, win);
+
+  /* shelf + console + books */
+  const shelf = box(.7, .08, 2.6, wood, -4.65, 2.55, 1.5);
+  const bookCols = ['#ff7aa8', '#8fcfa8', '#ffd166', '#b9a8ff', '#ffb38a'];
+  bookCols.forEach((c, i) => { const b = box(.42, .48 + (i % 3) * .08, .14, mat(c), -4.7, 2.85 + (i % 3) * .04, .45 + i * .17); b.rotation.x = i === 4 ? .25 : 0; });
+  const cons = new THREE.Group(); scene.add(cons); cons.position.set(-4.55, 3.05, 1.95); cons.rotation.y = Math.PI / 2 - .55; cons.rotation.x = -.08;
+  box(.55, .9, .12, mat('#b9a8ff', { r: .5 }), 0, 0, 0, cons);
+  const gameTex = canvasTex(80, 64, () => {}); gameTex.magFilter = THREE.NearestFilter; gameTex.minFilter = THREE.NearestFilter;
+  let gt = 0;
+  function drawMini() { const { g } = gameTex.userData; gt++; g.fillStyle = '#2b2140'; g.fillRect(0, 0, 80, 64); g.fillStyle = '#8fcfa8'; g.fillRect(0, 52, 80, 12); g.fillStyle = '#c9c3d8'; const ox = 80 - (gt * 2 % 100); g.fillRect(ox, 42, 2, 10); g.fillStyle = '#ff7aa8'; g.fillRect(ox - 2, 40, 6, 3);
+    const jy = ox < 34 && ox > 8 ? Math.sin((34 - ox) / 26 * Math.PI) * 18 : 0; g.fillStyle = '#ff7aa8'; g.beginPath(); g.arc(20, 46 - jy, 5, 0, 7); g.fill(); g.fillStyle = '#ffd166'; g.fillRect(60, 12, 4, 4); gameTex.needsUpdate = true; }
+  drawMini();
+  mesh(new THREE.PlaneGeometry(.42, .34), new THREE.MeshBasicMaterial({ map: gameTex }), 0, .18, .062, cons, false);
+  const dpad = mat('#2a2140'); box(.14, .04, .03, dpad, -.13, -.2, .07, cons); box(.04, .14, .03, dpad, -.13, -.2, .07, cons);
+  cyl(.04, .04, .03, mat('#ff7aa8'), .12, -.17, .07, cons, 12).rotation.x = Math.PI / 2; cyl(.04, .04, .03, mat('#ffd166'), .2, -.24, .07, cons, 12).rotation.x = Math.PI / 2;
+  hot('games', cons, [-4.5, 3.8, 1.95], 'The game console', 'Games & 3D');
+
+  /* yarn basket */
+  const basket = new THREE.Group(); scene.add(basket); basket.position.set(-1.9, 0, 1.7);
+  const weave = canvasTex(256, 64, (g, w, h) => { g.fillStyle = '#b07a46'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 16) { g.fillStyle = ((x + y) / 8) % 4 < 2 ? '#c48c55' : '#94633a'; g.fillRect(x + (y % 16 ? 8 : 0), y, 12, 6); } });
+  weave.wrapS = THREE.RepeatWrapping; weave.repeat.set(3, 1);
+  const bk = mesh(new THREE.CylinderGeometry(.8, .68, .62, 32, 1, true), mat('#ffffff', { map: weave }), 0, .31, 0, basket); bk.material.side = THREE.DoubleSide;
+  cyl(.68, .68, .04, mat('#94633a'), 0, .02, 0, basket);
+  const torusRing = mesh(new THREE.TorusGeometry(.8, .05, 8, 40), mat('#94633a'), 0, .62, 0, basket); torusRing.rotation.x = Math.PI / 2;
+  function yarnBall(color, dark, r, x, y, z, parent) {
+    const gr = new THREE.Group(); (parent || scene).add(gr); gr.position.set(x, y, z);
+    sph(r, mat(color, { r: 1 }), 0, 0, 0, gr);
+    for (let i = 0; i < 6; i++) { const t = mesh(new THREE.TorusGeometry(r * 1.0, r * .06, 6, 32), mat(dark, { r: 1 }), 0, 0, 0, gr); t.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3); }
+    return gr;
+  }
+  yarnBall('#ff7aa8', '#e45f8e', .32, -.2, .62, .1, basket); yarnBall('#8fcfa8', '#6fb48a', .3, .28, .6, -.15, basket); yarnBall('#ffd166', '#e5b544', .28, .05, .78, .28, basket);
+  const hook = cyl(.018, .018, .9, mat('#b9a8ff', { m: .3, r: .4 }), .1, 1.05, .05, basket, 8); hook.rotation.z = .5; hook.rotation.x = .3;
+  const floorBall = yarnBall('#b9a8ff', '#9a87e8', .26, .3, .26, 1.4);
+  const strand = new THREE.CatmullRomCurve3([new THREE.Vector3(.3, .26, 1.4), new THREE.Vector3(-.4, .02, 1.6), new THREE.Vector3(-1.1, .02, 1.75), new THREE.Vector3(-1.6, .4, 1.9), new THREE.Vector3(-1.75, .7, 1.75)]);
+  mesh(new THREE.TubeGeometry(strand, 60, .022, 6, false), mat('#b9a8ff', { r: 1 }), 0, 0, 0, null, false);
+  /* crochet bunny */
+  const bun = new THREE.Group(); scene.add(bun); bun.position.set(-.75, 0, 2.55); bun.rotation.y = .7;
+  const wool = mat('#fff1f5', { r: 1 }), pink = mat('#ffb8cf', { r: 1 });
+  const body = sph(.3, wool, 0, .3, 0, bun); body.scale.set(1, 1.05, .95); sph(.24, wool, 0, .72, .02, bun);
+  [-.1, .1].forEach(x => { const e = sph(.07, wool, x, 1.05, 0, bun); e.scale.set(1, 3, .8); const ei = sph(.04, pink, x, 1.05, .04, bun); ei.scale.set(1, 2.6, .5); sph(.03, mat('#2a2140', { r: .4 }), x * .8, .76, .21, bun); });
+  sph(.03, pink, 0, .69, .235, bun); [-.17, .17].forEach(x => sph(.06, pink, x * 1.1, .67, .17, bun));
+  hot('about', basket, [-1.9, 1.75, 1.7], 'The yarn basket', 'About me & crafts');
+  HOT.about.extra = [floorBall, bun];
+
+  /* record player */
+  const cab = new THREE.Group(); scene.add(cab); cab.position.set(-3.9, 0, 3.4);
+  box(1.5, 1.05, 1.1, mat('#ff9e7a'), 0, .525, 0, cab); box(1.3, .04, .9, mat('#e8826a'), 0, .7, .56, cab);
+  const rp = new THREE.Group(); cab.add(rp); rp.position.set(0, 1.12, 0);
+  box(1.2, .14, .95, mat('#3b3157', { r: .5 }), 0, 0, 0, rp);
+  const platter = cyl(.4, .4, .03, mat('#555', { m: .5, r: .3 }), -.12, .085, 0, rp, 40);
+  const record = new THREE.Group(); rp.add(record); record.position.set(-.12, .11, 0);
+  cyl(.38, .38, .015, mat('#141018', { r: .3 }), 0, 0, 0, record, 40); cyl(.12, .12, .018, mat('#ff7aa8'), 0, 0, 0, record, 24); box(.05, .02, .12, mat('#ffd166'), .06, .012, 0, record);
+  const arm = cyl(.02, .02, .55, mat('#e9e4f2', { m: .6, r: .3 }), .38, .16, .1, rp, 8); arm.rotation.x = Math.PI / 2; arm.rotation.z = .5;
+  const plant2 = new THREE.Group(); cab.add(plant2); plant2.position.set(.55, 1.05, -.25);
+  hot('music', cab, [-3.9, 1.95, 3.4], 'The record player', 'Music on / off');
+
+  /* plant */
+  const plant = new THREE.Group(); scene.add(plant); plant.position.set(4.1, 0, -4.1);
+  cyl(.42, .32, .7, mat('#ffb38a'), 0, .35, 0, plant);
+  const leaves = new THREE.Group(); plant.add(leaves); leaves.position.y = .7;
+  for (let i = 0; i < 9; i++) { const l = mesh(new THREE.SphereGeometry(.28, 12, 8), mat(i % 2 ? '#6fb48a' : '#8fcfa8'), 0, .4 + i * .12, 0, leaves); l.scale.set(.5, 1.5, .25); const a = i * 2.4; l.position.x = Math.cos(a) * .22; l.position.z = Math.sin(a) * .22; l.rotation.z = Math.cos(a) * .5; l.rotation.x = Math.sin(a) * .5; }
+
+  /* stars/dust */
+  const dustGeo = new THREE.BufferGeometry(); const N = 140; const pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 9; pos[i * 3 + 1] = Math.random() * 5.5; pos[i * 3 + 2] = (Math.random() - .5) * 9; }
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: '#ffe3a8', size: .045, transparent: true, opacity: .75 })); scene.add(dust);
+
+  /* hearts burst */
+  const bursts = [];
+  function burst(at) { if (reduce) return; for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 6), new THREE.MeshBasicMaterial({ color: ['#ff7aa8', '#ffd166', '#8fcfa8'][i % 3], transparent: true })); m.position.copy(at); scene.add(m); bursts.push({ m, v: new THREE.Vector3((Math.random() - .5) * .08, .05 + Math.random() * .06, (Math.random() - .5) * .08), life: 1 }); } }
+
+  /* pins */
+  const pinsEl = $('#pins');
+  Object.entries(HOT).forEach(([k, h]) => {
+    const b = document.createElement('button'); b.className = 'pin'; b.type = 'button'; b.dataset.key = k;
+    b.setAttribute('aria-label', `${h.label}: ${h.sub}`);
+    b.innerHTML = `<span class="dot"></span><span class="tag">${esc(h.label)}<small>${esc(h.sub)}</small></span>`;
+    b.addEventListener('click', () => activate(k)); b.addEventListener('mouseenter', () => { hover = k; Sound.blip(); }); b.addEventListener('mouseleave', () => { if (hover === k) hover = null; });
+    pinsEl.appendChild(b); h.pin = b;
+  });
+
+  /* interaction */
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), par = new THREE.Vector2();
+  let hover = null, down = null, focusKey = null, day = false, lightMix = 0;
+  function pick(e) { const r = canvas.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(scene.children, true).find(i => i.object.userData.hot); return hit ? hit.object.userData.hot : null; }
+  canvas.addEventListener('pointermove', e => { par.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1); if (e.pointerType !== 'mouse') return; const k = pick(e); if (k !== hover) { hover = k; if (k) Sound.blip(); } canvas.style.cursor = k ? 'pointer' : 'default'; });
+  canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  canvas.addEventListener('pointerup', e => { if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null; if (moved > 8) return; const k = pick(e); if (k) activate(k); else if (currentDrawer) closeDrawer(); });
+  function activate(k) {
+    Sound.pop(); burst(HOT[k].anchor.clone().add(new THREE.Vector3(0, -.3, 0))); HOT[k].lift = 1;
+    $('#hint').style.opacity = 0;
+    if (k === 'music') setMusic(!Sound.playing);
+    else if (k === 'lamp') setLights(!day);
+    else if (k === 'work') openWork();
+    else openDrawer(k);
+  }
+  function setLights(d) { day = d; drawSky(day); $('#lightBtn').setAttribute('aria-pressed', String(day)); }
+  $('#lightBtn').addEventListener('click', () => { setLights(!day); Sound.pop(); });
+
+  function fit() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; const k = Math.max(1, 1.35 / camera.aspect); homeP = HOME_T.clone().add(HOME_DIR.clone().multiplyScalar(k * (w < 700 ? 1.08 : 1))); camera.updateProjectionMatrix(); }
+  fit(); addEventListener('resize', fit);
+
+  const tmp = new THREE.Vector3(); let last = performance.now(), codeTick = 0, miniTick = 0;
+  let paused = false;
+  function loop(now) {
+    if (paused) { last = now; requestAnimationFrame(loop); return; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
+    // camera
+    if (focusKey && HOT[focusKey]) { const a = HOT[focusKey].anchor; wantT.copy(HOME_T).lerp(a, .5); wantP.copy(homeP).lerp(a, .32); if (innerWidth > 760) wantP.add(new THREE.Vector3(1.2, 0, -1.2)); }
+    else { wantT.copy(HOME_T); wantP.copy(homeP); }
+    if (!reduce) { wantP.x += par.x * .9; wantP.y += -par.y * .5; wantP.z -= par.x * .5; }
+    camera.position.lerp(wantP, reduce ? 1 : .045); camT.lerp(wantT, reduce ? 1 : .05); camera.lookAt(camT);
+    // hover lifts
+    Object.entries(HOT).forEach(([k, h]) => { const target = (hover === k ? .12 : 0) + (reduce ? 0 : Math.sin(t * 2 + k.length) * .015); h.lift = Math.max(0, h.lift - dt * 2); h.obj.position.y = h.base.y + target + Math.sin(h.lift * Math.PI) * .25; });
+    if (!reduce) { record.rotation.y += Sound.playing ? dt * 3.5 : 0; leaves.rotation.z = Math.sin(t * .8) * .05; floorBall.rotation.y = t * .2; bun.rotation.z = Math.sin(t * 1.3) * .04;
+      const p = dust.geometry.attributes.position; for (let i = 0; i < N; i++) { p.array[i * 3 + 1] += dt * .08; if (p.array[i * 3 + 1] > 5.6) p.array[i * 3 + 1] = 0; } p.needsUpdate = true; }
+    codeTick += dt; if (codeTick > .35) { codeTick = 0; codeOff = (codeOff + 1) % 40; drawCode(); }
+    miniTick += dt; if (miniTick > 1 / 15) { miniTick = 0; drawMini(); }
+    // lights
+    lightMix += ((day ? 1 : 0) - lightMix) * .05;
+    hemi.intensity = .55 + lightMix * .7; moon.intensity = .55 + lightMix * .6; moon.color.set(lightMix > .5 ? '#fff1d6' : '#9fb4ff'); lampLight.intensity = 1.35 - lightMix * .8; scene.background.set(lightMix > .5 ? '#3b2f66' : '#1b1631');
+    // bursts
+    for (let i = bursts.length - 1; i >= 0; i--) { const b = bursts[i]; b.m.position.add(b.v); b.v.y -= .003; b.life -= dt * 1.2; b.m.material.opacity = Math.max(0, b.life); if (b.life <= 0) { scene.remove(b.m); bursts.splice(i, 1); } }
+    renderer.render(scene, camera);
+    // pins
+    const W = innerWidth, H = innerHeight;
+    Object.entries(HOT).forEach(([k, h]) => { tmp.copy(h.anchor); tmp.y += h.obj.position.y - h.base.y; tmp.project(camera); const show = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
+      h.pin.hidden = !show || (focusKey && innerWidth < 760); h.pin.style.transform = `translate(${(tmp.x + 1) / 2 * W}px, ${(1 - tmp.y) / 2 * H}px) translate(-8px, -50%)`; h.pin.classList.toggle('on', hover === k); });
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  api.ready = true; api.focus = k => { focusKey = k && HOT[k] ? k : null; }; api.setLights = setLights;
+  api.pause = on => { paused = !!on; pinsEl.style.visibility = on ? 'hidden' : ''; };
+  return api;
+})();
+
+/* ================= INTRO / ROUTING ================= */
+const loadingEl = $('#loading');
+loadingEl.textContent = Studio.ready ? 'The studio is ready.' : 'The 3D room could not load here, so you’ll get the quick version.';
+function enter(withSound) {
+  Sound.unlock(withSound); if (withSound) setMusic(true);
+  $('#intro').classList.add('gone'); if (!Studio.ready) openWork();
+  setTimeout(() => { $('#hint').style.opacity = 0; }, 9000);
+}
+$('#enterSound').addEventListener('click', () => enter(true));
+$('#enterQuiet').addEventListener('click', () => enter(false));
+$('#skipToWork').addEventListener('click', () => { enter(false); openWork(); });
+function route() { const id = location.hash.slice(1); if (id === 'studio') { $('#intro').classList.add('gone'); return; } if (PROJECTS.some(p => p.id === id)) { $('#intro').classList.add('gone'); openCase(id, false); } }
+addEventListener('hashchange', route); route();
+</script>
+
+</body>
+</html>

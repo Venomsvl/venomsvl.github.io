@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Characters - FORMA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/characters.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="nav-left">
+                <h1 class="nav-logo">FORMA</h1>
+                <div class="nav-links-desktop">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="characters.html" class="nav-link active">Characters</a>
+                    <a href="guide.html" class="nav-link">Guide</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="search-toggle-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Navigation -->
+        <div class="nav-mobile">
+            <a href="index.html" class="nav-link-mobile">Home</a>
+            <a href="characters.html" class="nav-link-mobile active">Characters</a>
+            <a href="guide.html" class="nav-link-mobile">Guide</a>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="characters-header">
+        <div class="header-bg-gradient"></div>
+        <div class="header-bg-blur"></div>
+        <div class="header-content">
+            <h1>Character Gallery</h1>
+            <p>Discover and explore all available characters</p>
+        </div>
+    </section>
+
+    <!-- Filters and Search -->
+    <section class="filters-section">
+        <div class="filters-container">
+            <div class="filters-content">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search characters..." autocomplete="off">
+                </div>
+                
+                <div class="filters-right">
+                    <select id="rarity-filter" class="rarity-select">
+                        <option value="all">All Rarities</option>
+                        <option value="legendary">Legendary</option>
+                        <option value="epic">Epic</option>
+                        <option value="rare">Rare</option>
+                    </select>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="view-toggle">
+                        <button id="grid-view-btn" class="view-btn active" data-view="grid">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                        </button>
+                        <button id="list-view-btn" class="view-btn" data-view="list">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-count">
+                <span id="results-text">Showing <span id="results-number">3</span> of <span id="total-number">3</span> characters</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Grid/List -->
+    <section class="characters-content">
+        <div class="characters-wrapper">
+            <div id="characters-container" class="characters-grid">
+                <!-- Characters will be dynamically inserted here -->
+            </div>
+            
+            <div id="no-results" class="no-results hidden">
+                <p>No characters found matching your criteria</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/characters.js"></script>
+</body>
+</html>

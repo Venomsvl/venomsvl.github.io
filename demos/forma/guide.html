@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide - FORMA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/guide.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="nav-left">
+                <h1 class="nav-logo">FORMA</h1>
+                <div class="nav-links-desktop">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="characters.html" class="nav-link">Characters</a>
+                    <a href="guide.html" class="nav-link active">Guide</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="search-container">
+                    <button id="search-toggle" class="search-toggle-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                    <form id="search-form" class="search-form hidden">
+                        <input type="text" id="search-input" class="search-input" placeholder="Search guide..." autocomplete="off">
+                        <button type="button" id="search-close" class="search-close">✕</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Navigation -->
+        <div class="nav-mobile">
+            <a href="index.html" class="nav-link-mobile">Home</a>
+            <a href="characters.html" class="nav-link-mobile">Characters</a>
+            <a href="guide.html" class="nav-link-mobile active">Guide</a>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="guide-header">
+        <div class="header-bg-gradient"></div>
+        <div class="header-bg-blur"></div>
+        <div class="header-content">
+            <div class="header-badge">
+                <span>Documentation</span>
+            </div>
+            <h1>Getting Started Guide</h1>
+            <p>Everything you need to know about FORMA's 3D character gallery and viewer</p>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links-section">
+        <div class="quick-links-container">
+            <a href="#introduction" class="quick-link-card">
+                <svg class="quick-link-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                </svg>
+                <h3>Basics</h3>
+                <p>Start here</p>
+            </a>
+            <a href="#controls" class="quick-link-card">
+                <svg class="quick-link-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+                <h3>Controls</h3>
+                <p>Learn interactions</p>
+            </a>
+            <a href="#features" class="quick-link-card">
+                <svg class="quick-link-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+                <h3>Features</h3>
+                <p>Explore tools</p>
+            </a>
+            <a href="#help" class="quick-link-card">
+                <svg class="quick-link-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24"/>
+                </svg>
+                <h3>Settings</h3>
+                <p>Customize view</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="guide-main">
+        <div class="guide-container">
+            <div class="guide-content-wrapper">
+                <!-- Main Guide Content -->
+                <div class="guide-content">
+                    <section id="introduction" class="guide-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                                </svg>
+                            </div>
+                            <h2>Introduction</h2>
+                        </div>
+                        <p>Welcome to FORMA, a premium 3D character gallery powered by WebGL. This platform allows you to explore, view, and interact with stylized 3D characters in real-time with smooth controls and stunning visual effects.</p>
+                        <p>Whether you're browsing the character gallery or diving deep into the interactive 3D viewer, FORMA provides an intuitive and beautiful experience for discovering digital characters.</p>
+                    </section>
+
+                    <section id="controls" class="guide-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <h2>Interactive Controls</h2>
+                        </div>
+                        <div class="controls-grid">
+                            <div class="control-card">
+                                <h3>Rotate</h3>
+                                <p>Click and drag on the 3D model to rotate it in any direction</p>
+                                <span class="control-hint">Mouse Drag</span>
+                            </div>
+                            <div class="control-card">
+                                <h3>Auto-Rotate</h3>
+                                <p>Toggle automatic rotation to continuously spin the character</p>
+                                <span class="control-hint">Toggle Switch</span>
+                            </div>
+                            <div class="control-card">
+                                <h3>Scale</h3>
+                                <p>Adjust the size of the 3D model using the scale slider (50% - 200%)</p>
+                                <span class="control-hint">Slider</span>
+                            </div>
+                            <div class="control-card">
+                                <h3>Lighting</h3>
+                                <p>Control the light intensity to highlight different features (0% - 100%)</p>
+                                <span class="control-hint">Slider</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="features" class="guide-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                </svg>
+                            </div>
+                            <h2>Key Features</h2>
+                        </div>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <h3>Real-time WebGL</h3>
+                                <p>Native WebGL rendering for smooth 60fps 3D graphics</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3>Interactive Rotation</h3>
+                                <p>Drag to rotate and explore characters from any angle</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3>Dynamic Lighting</h3>
+                                <p>Adjust light intensity to see different visual styles</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3>Responsive Design</h3>
+                                <p>Optimized for desktop viewing at 1440px width</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3>Character Gallery</h3>
+                                <p>Browse and filter through multiple characters</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3>Smooth Animations</h3>
+                                <p>Fluid transitions and hover effects throughout</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="tips" class="guide-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                            </div>
+                            <h2>Pro Tips</h2>
+                        </div>
+                        <div class="tips-list">
+                            <div class="tip-item">
+                                <div class="tip-dot"></div>
+                                <p>Disable auto-rotate before manually dragging for more precise control</p>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-dot"></div>
+                                <p>Use the lighting slider to see how characters look in different environments</p>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-dot"></div>
+                                <p>Try different scale values to focus on specific character details</p>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-dot"></div>
+                                <p>Each character has unique colors and visual properties to explore</p>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-dot"></div>
+                                <p>The gallery supports both grid and list view modes for easier browsing</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="guide-sidebar">
+                    <div class="sidebar-sticky">
+                        <!-- Table of Contents -->
+                        <div class="toc-card">
+                            <h3>On This Page</h3>
+                            <nav class="toc-nav">
+                                <a href="#introduction" class="toc-link">Introduction</a>
+                                <a href="#controls" class="toc-link">Interactive Controls</a>
+                                <a href="#features" class="toc-link">Key Features</a>
+                                <a href="#tips" class="toc-link">Pro Tips</a>
+                            </nav>
+                        </div>
+
+                        <!-- Help Card -->
+                        <div class="help-card">
+                            <h3>Need Help?</h3>
+                            <p>Can't find what you're looking for? We're here to help.</p>
+                            <button class="help-button">Contact Support</button>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="stats-card">
+                            <h3>Quick Stats</h3>
+                            <div class="stats-list">
+                                <div class="stat-item">
+                                    <span>Characters</span>
+                                    <span>3</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Rarities</span>
+                                    <span>3</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>View Modes</span>
+                                    <span>2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/guide.js"></script>
+</body>
+</html>

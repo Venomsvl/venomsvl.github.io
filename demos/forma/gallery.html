@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Gallery - FORMA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+    <div class="gallery-container">
+        <!-- Left Sidebar -->
+        <aside class="gallery-sidebar">
+
+
+            <!-- Brand -->
+            <div class="brand-section">
+                <h1 class="brand-name">FORMA</h1>
+            </div>
+
+            <!-- Character Name -->
+            <div class="character-name-section">
+                <label class="section-label">Character</label>
+                <h2 class="character-name-display" id="character-name-display">Lyara Veylith Arota</h2>
+            </div>
+
+            <!-- Character Selection Buttons -->
+            <div class="character-selection-section">
+                <label class="section-label">Switch Character</label>
+                <div class="character-buttons-grid">
+                    <button id="btn-character-asuka" class="character-btn" data-character="asuka" title="Asuka Renjou">
+                        <span>Asuka</span>
+                    </button>
+                    <button id="btn-character-lyara" class="character-btn active" data-character="lyara" title="Lyara Veylith Arota">
+                        <span>Lyara</span>
+                    </button>
+                    <button id="btn-character-takeru" class="character-btn" data-character="takeru" title="Takeru Hoshino">
+                        <span>Takeru</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="controls-section">
+                <label class="section-label">Controls</label>
+                <div class="controls-grid">
+                    <button id="btn-rotate" class="control-btn active" data-mode="rotate" title="Rotate">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                        </svg>
+                    </button>
+                    <button id="btn-move" class="control-btn" data-mode="move" title="Move">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <button id="btn-scale" class="control-btn" data-mode="scale" title="Scale">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 3v6h-6M3 21v-6h6M21 21l-3-3M3 3l3 3"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Change Texture Button -->
+                <div style="margin-top: 12px;">
+                    <button id="changeTextureBtn" class="control-btn" style="width: 100%; height: 48px; font-size: 14px;" title="Change Texture">
+                        Change Texture
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sliders -->
+            <div class="sliders-section">
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label class="slider-label">Light Intensity</label>
+                        <span class="slider-value" id="light-intensity-value">50%</span>
+                    </div>
+                    <input type="range" id="light-intensity-slider" min="0" max="100" step="1" value="50" class="slider-input">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label class="slider-label">Ambient Intensity</label>
+                        <span class="slider-value" id="ambient-intensity-value">30%</span>
+                    </div>
+                    <input type="range" id="ambient-intensity-slider" min="0" max="100" step="1" value="30" class="slider-input">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label class="slider-label">Diffuse Intensity</label>
+                        <span class="slider-value" id="diffuse-intensity-value">80%</span>
+                    </div>
+                    <input type="range" id="diffuse-intensity-slider" min="0" max="100" step="1" value="80" class="slider-input">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label class="slider-label">Specular Intensity</label>
+                        <span class="slider-value" id="specular-intensity-value">50%</span>
+                    </div>
+                    <input type="range" id="specular-intensity-slider" min="0" max="100" step="1" value="50" class="slider-input">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label class="slider-label">Light Color</label>
+                    </div>
+                    <input type="color" id="light-color-picker" class="color-picker" value="#ffffff">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label class="slider-label">Scale</label>
+                        <span class="slider-value" id="scale-value">100%</span>
+                    </div>
+                    <input type="range" id="scale-slider" min="50" max="200" step="1" value="100" class="slider-input">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label class="slider-label">Auto-rotate</label>
+                        <span class="slider-value" id="auto-rotate-value">ON</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="auto-rotate-toggle" class="toggle-input" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="sidebar-footer">
+                <p class="footer-text">Premium 3D Gallery</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="gallery-main">
+            <div class="main-bg-gradient"></div>
+            <div class="main-bg-blur"></div>
+
+            <canvas id="webgl-canvas" class="webgl-canvas"></canvas>
+
+            <div class="character-info-overlay">
+                <h2 class="overlay-character-name" id="overlay-character-name">Lyara Veylith Arota</h2>
+                <p class="overlay-instructions">Drag to rotate • Scroll to zoom</p>
+            </div>
+
+            <div class="webgl-status">
+                <div class="status-badge">
+                    <span>WebGL Active</span>
+                </div>
+                <div class="status-dot"></div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- glMatrix library for matrix math -->
+    <script src="https://cdn.jsdelivr.net/npm/gl-matrix@3.4.3/gl-matrix-min.js"></script>
+    <!-- THREE.js core -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.min.js"></script>
+    <!-- GLTFLoader -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.161.0/examples/js/loaders/GLTFLoader.js"></script>
+
+    <!-- Your WebGL script -->
+    <script src="js/gallery.js"></script>
+
+                <!-- Back Button -->
+            <a href="characters.html" class="back-button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span>Back to Home</span>
+            </a>
+</body>
+</html>

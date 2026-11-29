@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORMA - 3D Character Gallery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="nav-left">
+                <h1 class="nav-logo">FORMA</h1>
+                <div class="nav-links-desktop">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="characters.html" class="nav-link">Characters</a>
+                    <a href="guide.html" class="nav-link">Guide</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="search-container">
+                    <button id="search-toggle" class="search-toggle-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                    <form id="search-form" class="search-form hidden">
+                        <input type="text" id="search-input" class="search-input" placeholder="Search..." autocomplete="off">
+                        <button type="button" id="search-close" class="search-close">✕</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Navigation -->
+        <div class="nav-mobile">
+            <a href="index.html" class="nav-link-mobile active">Home</a>
+            <a href="characters.html" class="nav-link-mobile">Characters</a>
+            <a href="guide.html" class="nav-link-mobile">Guide</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-bg-blur"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>Now Live</span>
+            </div>
+            <h1 class="hero-title">
+                INTRODUCING<br>
+                <span class="gradient-text">NEW CHARACTER</span>
+            </h1>
+            <p class="hero-description">
+                Shrouded in mystery, a shadow emerges from the past. With eyes that hold untold stories
+                and a presence that commands attention, they bring a power unlike any seen before.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-primary">Description</button>
+                <button class="btn-secondary">Next reveal</button>
+            </div>
+        </div>
+        <div class="hero-decorative-line"></div>
+    </section>
+
+    <!-- Character Cards Section -->
+    <section class="characters-section">
+        <div class="characters-container">
+            <h2 class="section-title">Character to play</h2>
+            <div class="character-cards-container">
+                <div class="character-card" data-character="asuka">
+                    <div class="card-shimmer"></div>
+                    <div class="card-geometric">
+                        <div class="geometric-circle circle-1"></div>
+                        <div class="geometric-circle circle-2"></div>
+                        <div class="geometric-circle circle-3"></div>
+                    </div>
+                    <div class="card-info-overlay">
+                        <p class="card-role">Tech Warrior</p>
+                        <h3 class="card-name">Asuka Renjou</h3>
+                        <button class="card-view-btn">
+                            View Details
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="card-hover-indicator"></div>
+                </div>
+                
+                <div class="character-card featured" data-character="lyara">
+                    <div class="card-shimmer"></div>
+                    <div class="card-geometric">
+                        <div class="geometric-circle circle-1"></div>
+                        <div class="geometric-circle circle-2"></div>
+                        <div class="geometric-circle circle-3"></div>
+                    </div>
+                    <div class="card-info-overlay">
+                        <p class="card-role">Energy Specialist</p>
+                        <h3 class="card-name">Lyara Veylith Arota</h3>
+                        <button class="card-view-btn">
+                            View Details
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="card-hover-indicator"></div>
+                </div>
+                
+                <div class="character-card" data-character="takeru">
+                    <div class="card-shimmer"></div>
+                    <div class="card-geometric">
+                        <div class="geometric-circle circle-1"></div>
+                        <div class="geometric-circle circle-2"></div>
+                        <div class="geometric-circle circle-3"></div>
+                    </div>
+                    <div class="card-info-overlay">
+                        <p class="card-role">Stealth Expert</p>
+                        <h3 class="card-name">Takeru Hoshino</h3>
+                        <button class="card-view-btn">
+                            View Details
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="card-hover-indicator"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Banner -->
+    <section class="info-banner">
+        <div class="banner-container">
+            <div class="banner-content">
+                <div class="banner-text">
+                    <h3>Ready to start your journey?</h3>
+                    <p>Explore the gallery and discover your perfect character</p>
+                </div>
+                <a href="characters.html" class="btn-gallery">
+                    View Gallery
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/home.js"></script>
+</body>
+</html>
